@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>XE TẢI BA BỂ – THÁI NGUYÊN | Đặt Gửi Hàng 2 Chiều</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- QRCode.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #e2e8f0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tap-btn {
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tap-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    @keyframes slideDown {
+      from { transform: translate(-50%, -120%); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+    .toast-enter {
+      animation: slideDown 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Chế độ in ấn khổ A5 cho Áp phích QR */
+    @media print {
+      @page {
+        size: A5 portrait;
+        margin: 6mm;
+      }
+      body {
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body * {
+        visibility: hidden !important;
+      }
+      #qr-poster-area, #qr-poster-area * {
+        visibility: visible !important;
+      }
+      #qr-poster-area {
+        position: fixed !important;
+        inset: 0 !important;
+        margin: auto !important;
+        width: 100% !important;
+        max-width: 148mm !important;
+        height: fit-content !important;
+        border: 2.5px solid #1d4ed8 !important;
+        border-radius: 16px !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-blue-200 selection:text-blue-900">
+
+  <!-- Toast Notification Container (Không dùng alert) -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-[440px] pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- Khung ứng dụng chính (Mobile-first tối đa 480px) -->
+  <div class="min-h-screen max-w-[480px] mx-auto bg-[#F1F5F9] shadow-2xl relative flex flex-col pb-36">
+
+    <!-- ==================== HEADER DÍNH ĐẦU TRANG ==================== -->
+    <header class="sticky top-0 z-30 bg-gradient-to-r from-[#1D4ED8] to-[#1E40AF] text-white px-4 py-3 shadow-md">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h1 id="hdr-app-name" class="text-[15px] sm:text-base font-extrabold tracking-tight leading-tight uppercase truncate">
+              XE TẢI BA BỂ – THÁI NGUYÊN
+            </h1>
+          </div>
+          <div class="flex items-center gap-2 mt-0.5 flex-wrap">
+            <p id="hdr-subtitle" class="text-[11px] text-blue-100 font-medium">Nhận gửi hàng 2 chiều hàng ngày</p>
+            <span id="conn-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-blue-50 border border-white/20">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+              <span>Dùng thử</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Nút gọi nhanh màu xanh lá -->
+        <a id="hdr-call-btn" href="tel:0983291234" class="tap-btn shrink-0 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs px-3 py-2 rounded-xl shadow-sm flex items-center gap-1.5 border border-emerald-400/40">
+          <span>📞</span>
+          <span>Gọi xe</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+    <main class="flex-1 px-3.5 pt-3.5 space-y-3.5">
+
+      <!-- ======================================================== -->
+      <!-- TAB 1: ĐẶT GỬI HÀNG                                      -->
+      <!-- ======================================================== -->
+      <section id="tab-send" class="space-y-3.5">
+        <form id="shipping-form" onsubmit="handleOrderSubmit(event)" class="space-y-3.5">
+
+          <!-- CARD 1: 1. Chọn chiều gửi & Chuyến xe -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+            <h2 class="text-sm font-extrabold text-[#1E40AF]">1. Chọn chiều gửi &amp; Chuyến xe</h2>
+
+            <!-- 2 nút chọn chiều -->
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="dir-btn-BB_TN" onclick="selectDirection('BB_TN')" class="tap-btn py-2.5 px-2 rounded-xl text-xs sm:text-[13px] font-bold border transition text-center">
+                Ba Bể → Thái Nguyên
+              </button>
+              <button type="button" id="dir-btn-TN_BB" onclick="selectDirection('TN_BB')" class="tap-btn py-2.5 px-2 rounded-xl text-xs sm:text-[13px] font-bold border transition text-center">
+                Thái Nguyên → Ba Bể
+              </button>
+            </div>
+
+            <!-- Ngày gửi & Chuyến xe -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Ngày gửi hàng</label>
+                <input type="date" id="inp-ship-date" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Chuyến xe chạy</label>
+                <select id="inp-trip-slot" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white">
+                  <option value="07:00 Sáng">07:00 Sáng</option>
+                  <option value="11:30 Trưa">11:30 Trưa</option>
+                  <option value="15:00 Chiều">15:00 Chiều</option>
+                  <option value="17:30 Chiều">17:30 Chiều</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 2: 2. Thông tin người gửi (Điểm lấy) -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+            <h2 class="text-sm font-extrabold text-[#1E40AF]">2. Thông tin người gửi (Điểm lấy)</h2>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-2">Chọn khu vực lấy hàng:</label>
+              <div id="sender-area-pills" class="flex flex-wrap gap-2">
+                <!-- Render bằng JS theo chiều gửi -->
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Số điện thoại người gửi <span class="text-red-500">*</span></label>
+              <input type="tel" id="inp-sender-phone" required maxlength="12" placeholder="VD: 0912345678" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Địa chỉ lấy hàng chi tiết <span class="text-red-500">*</span></label>
+              <input type="text" id="inp-pickup-address" required placeholder="VD: Bến đò Buốc Lốm, hoặc ngã ba Chợ Rã..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white" />
+            </div>
+          </div>
+
+          <!-- CARD 3: 3. Thông tin người nhận (Điểm trả) -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+            <h2 class="text-sm font-extrabold text-[#1E40AF]">3. Thông tin người nhận (Điểm trả)</h2>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-2">Chọn khu vực nhận hàng:</label>
+              <div id="receiver-area-pills" class="flex flex-wrap gap-2">
+                <!-- Render bằng JS theo chiều gửi -->
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Tên &amp; SĐT người nhận hàng <span class="text-red-500">*</span></label>
+              <input type="text" id="inp-receiver-info" required placeholder="VD: Anh Hùng - 0987654321 (Kèm địa chỉ)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white" />
+            </div>
+          </div>
+
+          <!-- CARD 4: 4. Loại hàng, Ảnh chụp & Cước phí -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3.5">
+            <h2 class="text-sm font-extrabold text-[#1E40AF]">4. Loại hàng, Ảnh chụp &amp; Cước phí</h2>
+
+            <!-- Loại hàng gửi (Active màu cam #EA580C) -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-2">Loại hàng gửi:</label>
+              <div id="goods-type-pills" class="flex flex-wrap gap-2">
+                <!-- Render bằng JS -->
+              </div>
+            </div>
+
+            <!-- Ảnh chụp kiện hàng (Nén bằng HTML5 Canvas) -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Ảnh chụp kiện hàng (Giúp nhà xe ước lượng kích thước)</label>
+              <input type="file" id="inp-photo-file" accept="image/*" class="hidden" onchange="handlePhotoSelected(event)" />
+
+              <div id="photo-upload-box" onclick="document.getElementById('inp-photo-file').click()" class="tap-btn cursor-pointer border-2 border-dashed border-blue-300 bg-blue-50/60 hover:bg-blue-50 rounded-2xl p-4 text-center transition">
+                <p class="text-sm font-bold text-[#1D4ED8] flex items-center justify-center gap-1.5">
+                  <span>📷</span>
+                  <span>Bấm để chụp hoặc chọn ảnh hàng</span>
+                </p>
+                <p class="text-[11px] text-slate-500 mt-1">Không bắt buộc — Tự động nén nhẹ để gửi nhanh</p>
+              </div>
+
+              <!-- Khung xem trước ảnh đã nén -->
+              <div id="photo-preview-box" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-2.5 space-y-2">
+                <div class="relative rounded-xl overflow-hidden bg-slate-200 max-h-52 flex items-center justify-center">
+                  <img id="photo-preview-img" src="" alt="Ảnh kiện hàng" class="max-h-52 w-auto object-contain cursor-pointer" onclick="openZoomPhoto(this.src)" />
+                </div>
+                <div class="flex items-center justify-between text-xs px-1">
+                  <span id="photo-size-info" class="font-semibold text-emerald-700">Đã nén: ~0 KB</span>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="document.getElementById('inp-photo-file').click()" class="text-blue-700 font-bold hover:underline">Đổi ảnh</button>
+                    <button type="button" onclick="clearSelectedPhoto()" class="text-red-600 font-bold hover:underline">Xóa ảnh</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Người trả cước xe -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Người trả cước xe:</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="payer-btn-sender" onclick="selectPayer('Người gửi trả')" class="tap-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border transition">
+                  Người gửi trả
+                </button>
+                <button type="button" id="payer-btn-receiver" onclick="selectPayer('Người nhận trả')" class="tap-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border transition">
+                  Người nhận trả
+                </button>
+              </div>
+            </div>
+
+            <!-- Tiền nhờ thu hộ COD -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Tiền nhờ thu hộ COD (VNĐ) — Bỏ trống nếu không có</label>
+              <input type="number" id="inp-cod-amount" min="0" step="1000" oninput="updateCodHint()" placeholder="VD: 500000" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white" />
+              <p id="cod-format-hint" class="hidden text-[11px] font-bold text-orange-600 mt-1"></p>
+            </div>
+
+            <!-- Ghi chú thêm -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Ghi chú thêm (không bắt buộc)</label>
+              <textarea id="inp-note" rows="2" placeholder="VD: Hàng dễ vỡ, gọi trước khi giao..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"></textarea>
+            </div>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- TAB 2: TRA CỨU ĐƠN                                       -->
+      <!-- ======================================================== -->
+      <section id="tab-lookup" class="hidden space-y-3.5">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-2.5">
+          <h2 class="text-sm font-extrabold text-[#1E40AF]">Tra cứu vận đơn gửi hàng</h2>
+          <div class="flex gap-2">
+            <input type="text" id="lookup-query" onkeydown="if(event.key==='Enter') handleLookup()" placeholder="Nhập Mã đơn (GH-...) hoặc SĐT..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white" />
+            <button type="button" onclick="handleLookup()" class="tap-btn bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-bold text-xs px-4 rounded-xl shadow-sm shrink-0">
+              Tra cứu
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500">Để trống và bấm <strong>Tra cứu</strong> để xem các đơn vừa đặt trên máy này.</p>
+        </div>
+
+        <div id="lookup-results" class="space-y-3">
+          <!-- Render bằng JS -->
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- TAB 3: NHÀ XE & QR                                       -->
+      <!-- ======================================================== -->
+      <section id="tab-admin" class="hidden space-y-3.5">
+
+        <!-- Màn hình đăng nhập PIN -->
+        <div id="admin-lock" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 text-center space-y-4">
+          <div class="w-14 h-14 bg-blue-50 text-[#1D4ED8] rounded-2xl flex items-center justify-center mx-auto border border-blue-100 text-2xl">
+            🔒
+          </div>
+          <div>
+            <h2 class="text-base font-extrabold text-[#1E40AF]">Khu vực Nhà Xe &amp; In QR</h2>
+            <p class="text-xs text-slate-500 mt-1">Nhập mã PIN nhà xe để quản lý đơn hàng, báo cước và in áp phích QR.</p>
+          </div>
+          <form onsubmit="handleAdminLogin(event)" class="max-w-[260px] mx-auto space-y-3">
+            <input type="password" id="admin-pin-input" inputmode="numeric" required placeholder="Nhập mã PIN..." class="w-full text-center tracking-[0.35em] font-extrabold text-lg bg-slate-50 border-2 border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#1D4ED8] focus:bg-white" />
+            <button type="submit" id="btn-admin-login" class="tap-btn w-full bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-extrabold py-3 rounded-xl text-sm shadow-md">
+              Đăng nhập Quản trị
+            </button>
+          </form>
+        </div>
+
+        <!-- Bảng điều khiển sau khi đăng nhập -->
+        <div id="admin-panel" class="hidden space-y-3.5">
+          <div class="bg-[#1E40AF] text-white px-4 py-2.5 rounded-2xl flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="text-xs font-bold">Quản trị Xe Tải Ba Bể – Thái Nguyên</span>
+            </div>
+            <button type="button" onclick="handleAdminLogout()" class="tap-btn text-xs font-bold bg-white/15 hover:bg-white/25 px-3 py-1 rounded-lg">
+              Đăng xuất
+            </button>
+          </div>
+
+          <!-- 2 Sub-tab -->
+          <div class="grid grid-cols-2 gap-1.5 bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200">
+            <button type="button" id="subtab-btn-orders" onclick="switchAdminSubTab('orders')" class="py-2 rounded-xl text-xs font-extrabold transition">
+              Quản lý đơn hàng
+            </button>
+            <button type="button" id="subtab-btn-qr" onclick="switchAdminSubTab('qr')" class="py-2 rounded-xl text-xs font-bold transition">
+              Tạo &amp; In Áp phích QR
+            </button>
+          </div>
+
+          <!-- SUB-TAB 1: QUẢN LÝ ĐƠN HÀNG -->
+          <div id="admin-sub-orders" class="space-y-3">
+            <!-- Thống kê nhanh -->
+            <div class="grid grid-cols-3 gap-2">
+              <div class="bg-white rounded-xl p-2.5 border border-slate-200 text-center shadow-sm">
+                <p class="text-[10px] font-bold text-slate-400 uppercase">Tổng đơn</p>
+                <p id="stat-total" class="text-lg font-extrabold text-[#1E40AF] mt-0.5">0</p>
+              </div>
+              <div class="bg-amber-50 rounded-xl p-2.5 border border-amber-200 text-center shadow-sm">
+                <p class="text-[10px] font-bold text-amber-700 uppercase">Chờ lấy</p>
+                <p id="stat-pending" class="text-lg font-extrabold text-amber-700 mt-0.5">0</p>
+              </div>
+              <div class="bg-orange-50 rounded-xl p-2.5 border border-orange-200 text-center shadow-sm">
+                <p class="text-[10px] font-bold text-orange-700 uppercase">Tổng COD</p>
+                <p id="stat-cod" class="text-sm sm:text-base font-extrabold text-orange-700 mt-1 truncate">0đ</p>
+              </div>
+            </div>
+
+            <!-- Bộ lọc + Sao chép danh sách chuyến -->
+            <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200/80 space-y-2">
+              <div class="grid grid-cols-2 gap-2">
+                <select id="filter-dir" onchange="renderAdminOrders()" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-700">
+                  <option value="ALL">Cả 2 chiều</option>
+                  <option value="Ba Bể → Thái Nguyên">Ba Bể → Thái Nguyên</option>
+                  <option value="Thái Nguyên → Ba Bể">Thái Nguyên → Ba Bể</option>
+                </select>
+                <select id="filter-status" onchange="renderAdminOrders()" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-700">
+                  <option value="ALL">Tất cả trạng thái</option>
+                  <option value="Chờ lấy hàng">Chờ lấy hàng</option>
+                  <option value="Đã lấy hàng">Đã lấy hàng</option>
+                  <option value="Đang vận chuyển">Đang vận chuyển</option>
+                  <option value="Đã giao hàng">Đã giao hàng</option>
+                  <option value="Đã hủy">Đã hủy</option>
+                </select>
+              </div>
+              <input type="text" id="filter-search" oninput="renderAdminOrders()" placeholder="Lọc theo mã đơn, SĐT, địa chỉ..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-blue-600" />
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="loadAdminOrders(true)" class="tap-btn bg-blue-50 hover:bg-blue-100 text-[#1E40AF] border border-blue-200 py-2 rounded-xl text-xs font-bold">
+                  🔄 Làm mới đơn
+                </button>
+                <button type="button" onclick="copyTripListForDrivers()" class="tap-btn bg-emerald-600 hover:bg-emerald-700 text-white py-2 rounded-xl text-xs font-bold shadow-sm">
+                  📋 Chép DS chuyến
+                </button>
+              </div>
+            </div>
+
+            <!-- Danh sách đơn -->
+            <div id="admin-orders-list" class="space-y-3"></div>
+          </div>
+
+          <!-- SUB-TAB 2: TẠO & IN ÁP PHÍCH QR -->
+          <div id="admin-sub-qr" class="hidden space-y-3">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Đường link trang đặt gửi hàng:</label>
+                <div class="flex gap-2">
+                  <input type="url" id="qr-url-input" placeholder="https://babevip.github.io/gui-hang/" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                  <button type="button" onclick="generateQRPoster()" class="tap-btn bg-[#1D4ED8] text-white px-3.5 py-2 rounded-xl text-xs font-bold shrink-0">
+                    Tạo QR
+                  </button>
+                </div>
+              </div>
+
+              <!-- BẢN XEM TRƯỚC ÁP PHÍCH QR KHỔ A5 -->
+              <div id="qr-poster-area" class="bg-white border-[3px] border-[#1D4ED8] rounded-2xl overflow-hidden text-center shadow-md">
+                <div class="bg-gradient-to-r from-[#1D4ED8] to-[#1E40AF] text-white px-4 py-4">
+                  <p class="text-[11px] font-bold uppercase tracking-widest text-blue-200">Quét mã đặt gửi hàng nhanh 24/7</p>
+                  <h3 id="poster-app-name" class="text-xl font-extrabold uppercase mt-1 leading-tight">XE TẢI BA BỂ – THÁI NGUYÊN</h3>
+                  <p id="poster-subtitle" class="text-xs font-semibold text-amber-300 mt-1">Nhận gửi hàng 2 chiều hàng ngày</p>
+                </div>
+
+                <div class="p-5 bg-white">
+                  <p class="text-xs font-extrabold text-[#1E40AF] uppercase mb-3">
+                    QUÉT MÃ QR ĐỂ GỬI HÀNG NGAY
+                  </p>
+                  <div class="inline-block p-3 bg-white border-2 border-blue-200 rounded-2xl shadow-inner">
+                    <div id="qr-canvas-box" class="flex items-center justify-center min-w-[190px] min-h-[190px]"></div>
+                  </div>
+                  <p class="text-[11px] text-slate-600 mt-3 leading-relaxed">
+                    <strong>Tuyến chạy:</strong> Hồ Ba Bể • Chợ Rã • Phủ Thông • TP. Bắc Kạn ⇄ TP. Thái Nguyên • Chợ Thái • KCN Yên Bình • TP. Sông Công
+                  </p>
+                  <p class="text-[11px] text-slate-500 mt-1">
+                    Nhận gói nhỏ, bao tải, đồ tươi sống, xe máy, hàng cồng kềnh &amp; thu hộ COD
+                  </p>
+                </div>
+
+                <div class="bg-slate-50 border-t-2 border-dashed border-blue-200 px-4 py-3">
+                  <p class="text-[11px] font-bold text-slate-500 uppercase">Hotline / Zalo Nhà Xe</p>
+                  <p id="poster-hotline" class="text-xl font-extrabold text-emerald-700 mt-0.5 tracking-wide">0983 291 234</p>
+                </div>
+              </div>
+
+              <button type="button" onclick="window.print()" class="tap-btn no-print w-full bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-extrabold py-3 rounded-xl text-sm shadow-md flex items-center justify-center gap-2">
+                <span>🖨️</span>
+                <span>In áp phích QR (Khổ A5)</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== NÚT XÁC NHẬN CỐ ĐỊNH TRÊN BOTTOM NAV (CHỈ HIỆN Ở TAB 1) ==================== -->
+    <div id="sticky-submit-wrap" class="fixed bottom-[62px] left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white/95 backdrop-blur-md border-t border-slate-200 px-3.5 py-2.5 z-30 shadow-[0_-4px_14px_rgba(0,0,0,0.06)]">
+      <button type="submit" form="shipping-form" id="btn-submit-order" class="tap-btn w-full bg-[#1D4ED8] hover:bg-[#1E40AF] disabled:opacity-60 text-white font-extrabold py-3.5 rounded-xl text-sm uppercase tracking-wide shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2">
+        <span id="submit-spinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+        <span id="submit-btn-text">XÁC NHẬN ĐẶT GỬI HÀNG</span>
+      </button>
+    </div>
+
+    <!-- ==================== BOTTOM NAVIGATION (3 TAB) ==================== -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] h-[62px] bg-white border-t border-slate-200 px-2 flex items-center justify-around z-40 shadow-[0_-2px_12px_rgba(0,0,0,0.05)]">
+      <button type="button" id="nav-send" onclick="switchTab('send')" class="tap-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl text-[#1D4ED8] font-extrabold">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+        <span class="text-[11px]">Gửi hàng</span>
+      </button>
+
+      <button type="button" id="nav-lookup" onclick="switchTab('lookup')" class="tap-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 font-semibold relative">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+        <span class="text-[11px]">Tra cứu đơn</span>
+        <span id="nav-badge" class="hidden absolute top-0.5 right-6 bg-orange-500 text-white text-[9px] font-bold min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center">0</span>
+      </button>
+
+      <button type="button" id="nav-admin" onclick="switchTab('admin')" class="tap-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 font-semibold">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z"/></svg>
+        <span class="text-[11px]">Nhà xe &amp; QR</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL: PHIẾU GỬI HÀNG ĐIỆN TỬ ==================== -->
+  <div id="modal-waybill" class="fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[430px] rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="bg-gradient-to-r from-[#1D4ED8] to-[#1E40AF] p-4 text-white text-center relative shrink-0">
+        <button type="button" onclick="closeModal('modal-waybill')" class="absolute right-3 top-3 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-sm font-bold">✕</button>
+        <p class="text-[11px] font-bold text-blue-200 uppercase tracking-wider">Đặt gửi hàng thành công</p>
+        <h3 class="text-lg font-extrabold mt-0.5">PHIẾU GỬI HÀNG ĐIỆN TỬ</h3>
+        <p class="text-xs text-blue-100 mt-1">Mã vận đơn: <strong id="wb-id" class="text-amber-300 text-sm tracking-wider"></strong></p>
+      </div>
+
+      <div class="p-4 space-y-3 overflow-y-auto text-xs">
+        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-2">
+          <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Chiều gửi:</span><strong id="wb-dir" class="text-[#1E40AF] text-right"></strong></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Chuyến xe:</span><strong id="wb-trip" class="text-slate-800 text-right"></strong></div>
+          <div class="flex justify-between gap-2 border-t border-dashed border-slate-200 pt-2"><span class="text-slate-500 shrink-0">Điểm lấy:</span><span id="wb-pickup" class="font-semibold text-slate-800 text-right"></span></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">SĐT gửi:</span><strong id="wb-sender-phone" class="text-slate-800"></strong></div>
+          <div class="flex justify-between gap-2 border-t border-dashed border-slate-200 pt-2"><span class="text-slate-500 shrink-0">Điểm trả:</span><span id="wb-receiver" class="font-semibold text-slate-800 text-right"></span></div>
+          <div class="flex justify-between gap-2 border-t border-dashed border-slate-200 pt-2"><span class="text-slate-500 shrink-0">Loại hàng:</span><strong id="wb-goods" class="text-orange-600"></strong></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Trả cước:</span><strong id="wb-payer" class="text-slate-800"></strong></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Thu hộ COD:</span><strong id="wb-cod" class="text-red-600"></strong></div>
+          <div id="wb-note-row" class="hidden flex justify-between gap-2"><span class="text-slate-500 shrink-0">Ghi chú:</span><span id="wb-note" class="text-slate-700 text-right"></span></div>
+        </div>
+
+        <div id="wb-photo-wrap" class="hidden rounded-xl overflow-hidden border border-slate-200 bg-slate-100 flex justify-center">
+          <img id="wb-photo-img" src="" alt="Ảnh hàng" class="max-h-40 object-contain cursor-pointer" onclick="openZoomPhoto(this.src)" />
+        </div>
+
+        <div class="space-y-2 pt-1">
+          <button type="button" onclick="sendWaybillViaZalo()" class="tap-btn w-full bg-[#0068FF] hover:bg-blue-700 text-white font-extrabold py-3 rounded-xl text-xs sm:text-sm shadow-md">
+            💬 Gửi phiếu qua Zalo nhà xe
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="copyActiveOrderCode()" class="tap-btn bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 rounded-xl">
+              📋 Sao chép mã đơn
+            </button>
+            <button type="button" onclick="resetAndNewOrder()" class="tap-btn bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl">
+              ➕ Đặt đơn mới
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: XÁC NHẬN HỦY ĐƠN ==================== -->
+  <div id="modal-cancel" class="fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[330px] rounded-2xl p-5 text-center shadow-2xl space-y-3">
+      <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto text-xl">⚠️</div>
+      <h3 class="text-base font-extrabold text-slate-800">Xác nhận hủy đơn?</h3>
+      <p class="text-xs text-slate-500">Bạn có chắc muốn hủy vận đơn <strong id="cancel-order-id" class="text-slate-800"></strong> không?</p>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" onclick="closeModal('modal-cancel')" class="tap-btn py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">Quay lại</button>
+        <button type="button" onclick="confirmCancelOrder()" class="tap-btn py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs">Đồng ý hủy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PHÓNG TO ẢNH KIỆN HÀNG ==================== -->
+  <div id="modal-zoom" onclick="closeModal('modal-zoom')" class="fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 cursor-zoom-out">
+    <img id="zoom-img" src="" alt="Phóng to ảnh kiện hàng" class="max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain" />
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. CẤU HÌNH ỨNG DỤNG (Sửa trực tiếp tại đây trước khi đưa lên GitHub)
+    // =========================================================================
+    const CONFIG = {
+      APP_NAME: 'XE TẢI BA BỂ – THÁI NGUYÊN',
+      SUBTITLE: 'Nhận gửi hàng 2 chiều hàng ngày',
+      HOTLINE: '0983291234',
+      HOTLINE_DISPLAY: '0983 291 234',
+      ZALO_PHONE: '0983291234',
+      GAS_API_URL: '',       // Dán link Web App Google Apps Script (/exec) vào đây để đồng bộ trực tuyến
+      DEMO_ADMIN_PIN: '0204' // Chỉ dùng khi GAS_API_URL để trống (Chế độ Demo cục bộ)
+    };
+
+    const AREAS_BA_BE = ['Hồ Ba Bể', 'Chợ Rã', 'Phủ Thông', 'TP. Bắc Kạn', 'Dọc QL3'];
+    const AREAS_THAI_NGUYEN_SEND = ['Trung tâm TP. Thái Nguyên', 'Chợ Thái / Bến xe', 'KCN Yên Bình / Điểm Thụy', 'TP. Sông Công', 'Dọc QL3'];
+    const AREAS_THAI_NGUYEN_RECV = ['Trung tâm TP. Thái Nguyên', 'Chợ Thái / Bến xe', 'KCN Yên Bình / Điểm Thụy', 'TP. Sông Công'];
+
+    const GOODS_TYPES = [
+      'Gói nhỏ <5kg',
+      'Bao tải/Thùng lớn',
+      'Đồ tươi sống',
+      'Xe máy',
+      'Hàng cồng kềnh'
+    ];
+
+    const STORAGE_KEYS = {
+      DEMO_ORDERS: 'xtbbtn_demo_orders_v1',
+      MY_ORDERS: 'xtbbtn_my_orders_v1',
+      ADMIN_PIN_SESSION: 'xtbbtn_admin_pin_v1'
+    };
+
+    // Trạng thái ứng dụng
+    const state = {
+      directionKey: 'BB_TN', // 'BB_TN' | 'TN_BB'
+      senderArea: AREAS_BA_BE[0],
+      receiverArea: AREAS_THAI_NGUYEN_RECV[0],
+      goodsType: GOODS_TYPES[0],
+      payer: 'Người gửi trả',
+      photoBase64: '',
+      photoMime: '',
+      activeOrder: null,
+      pendingCancelId: null,
+      adminUnlocked: false,
+      adminPin: '',
+      adminOrders: [],
+      adminSubTab: 'orders'
+    };
+
+    // =========================================================================
+    // 2. HÀM TIỆN ÍCH
+    // =========================================================================
+    function isOnlineMode() {
+      return Boolean((CONFIG.GAS_API_URL || '').trim());
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatDateVN(iso) {
+      if (!iso) return '';
+      const p = String(iso).split('-');
+      return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
+    }
+
+    function formatVND(val) {
+      const n = Number(String(val || '').replace(/[^\d]/g, ''));
+      if (!n) return '0đ';
+      return n.toLocaleString('vi-VN') + 'đ';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function generateOrderId() {
+      const rnd = Math.floor(100000 + Math.random() * 900000);
+      return `GH-${rnd}`;
+    }
+
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-[#1E40AF] text-white border-emerald-400',
+        error: 'bg-red-600 text-white border-red-300',
+        info: 'bg-slate-800 text-white border-slate-500'
+      };
+      el.className = `toast-enter pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border-l-4 text-xs font-bold ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    function copyText(text, msg = 'Đã sao chép vào bộ nhớ tạm!') {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast(msg, 'success');
+          return true;
+        }
+      } catch (e) {}
+      showToast('Không thể sao chép tự động.', 'error');
+      return false;
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function openZoomPhoto(src) {
+      if (!src) return;
+      document.getElementById('zoom-img').src = src;
+      const m = document.getElementById('modal-zoom');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    // =========================================================================
+    // 3. LƯU TRỮ DEMO LOCALSTORAGE & GIAO TIẾP API GOOGLE APPS SCRIPT
+    // =========================================================================
+    function seedDemoOrdersIfEmpty() {
+      const existing = localStorage.getItem(STORAGE_KEYS.DEMO_ORDERS);
+      if (existing) return;
+      const today = getTodayISO();
+      const demo = [
+        {
+          id: 'GH-582419',
+          createdAt: new Date().toISOString(),
+          direction: 'Ba Bể → Thái Nguyên',
+          shipDate: today,
+          tripSlot: '07:00 Sáng',
+          senderArea: 'Hồ Ba Bể',
+          senderPhone: '0912345678',
+          pickupAddress: 'Bến đò Buốc Lốm, gần cổng VQG',
+          receiverArea: 'Trung tâm TP. Thái Nguyên',
+          receiverInfo: 'Anh Hùng - 0987654321 (Số 45 đường Hoàng Văn Thụ)',
+          goodsType: 'Đồ tươi sống',
+          payer: 'Người gửi trả',
+          codAmount: 350000,
+          note: 'Thùng cá suối ướp đá, giao sớm giúp',
+          photoUrl: '',
+          status: 'Chờ lấy hàng',
+          freightFee: 60000,
+          driverNote: ''
+        },
+        {
+          id: 'GH-691042',
+          createdAt: new Date().toISOString(),
+          direction: 'Thái Nguyên → Ba Bể',
+          shipDate: today,
+          tripSlot: '15:00 Chiều',
+          senderArea: 'Chợ Thái / Bến xe',
+          senderPhone: '0978112233',
+          pickupAddress: 'Cổng chính Chợ Thái, quầy đồ khô',
+          receiverArea: 'Chợ Rã',
+          receiverInfo: 'Chị Lan - 0966554433 (Ngã ba thị trấn Chợ Rã)',
+          goodsType: 'Bao tải/Thùng lớn',
+          payer: 'Người nhận trả',
+          codAmount: 0,
+          note: '2 thùng hàng tạp hóa',
+          photoUrl: '',
+          status: 'Đang vận chuyển',
+          freightFee: 100000,
+          driverNote: 'Đã xếp lên xe tải 20C-128.68'
+        }
+      ];
+      localStorage.setItem(STORAGE_KEYS.DEMO_ORDERS, JSON.stringify(demo));
+    }
+
+    function getDemoOrders() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.DEMO_ORDERS) || '[]'); }
+      catch (e) { return []; }
+    }
+
+    function saveDemoOrders(list) {
+      localStorage.setItem(STORAGE_KEYS.DEMO_ORDERS, JSON.stringify(list));
+    }
+
+    function getMyOrders() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.MY_ORDERS) || '[]'); }
+      catch (e) { return []; }
+    }
+
+    function saveMyOrder(order) {
+      const list = getMyOrders().filter(o => o.id !== order.id);
+      list.unshift(order);
+      localStorage.setItem(STORAGE_KEYS.MY_ORDERS, JSON.stringify(list.slice(0, 30)));
+      updateNavBadge();
+    }
+
+    function updateNavBadge() {
+      const count = getMyOrders().filter(o => o.status !== 'Đã hủy' && o.status !== 'Đã giao hàng').length;
+      const badge = document.getElementById('nav-badge');
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    async function apiGet(params) {
+      const qs = new URLSearchParams(params).toString();
+      const res = await fetch(`${CONFIG.GAS_API_URL}?${qs}`, { method: 'GET' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    }
+
+    async function apiPost(body) {
+      const res = await fetch(CONFIG.GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    }
+
+    // =========================================================================
+    // 4. ĐIỀU HƯỚNG TAB
+    // =========================================================================
+    function switchTab(tab) {
+      ['send', 'lookup', 'admin'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          btn.classList.remove('text-slate-400', 'font-semibold');
+          btn.classList.add('text-[#1D4ED8]', 'font-extrabold');
+        } else {
+          btn.classList.remove('text-[#1D4ED8]', 'font-extrabold');
+          btn.classList.add('text-slate-400', 'font-semibold');
+        }
+      });
+
+      document.getElementById('sticky-submit-wrap').classList.toggle('hidden', tab !== 'send');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (tab === 'lookup') handleLookup();
+      if (tab === 'admin' && state.adminUnlocked) {
+        if (state.adminSubTab === 'orders') loadAdminOrders(false);
+        if (state.adminSubTab === 'qr') generateQRPoster();
+      }
+    }
+
+    // =========================================================================
+    // 5. LOGIC TAB 1: ĐẶT GỬI HÀNG & NÉN ẢNH CANVAS
+    // =========================================================================
+    function selectDirection(key) {
+      state.directionKey = key;
+      const btnBB = document.getElementById('dir-btn-BB_TN');
+      const btnTN = document.getElementById('dir-btn-TN_BB');
+
+      const activeCls = 'tap-btn py-2.5 px-2 rounded-xl text-xs sm:text-[13px] font-bold border border-[#1D4ED8] bg-[#1D4ED8] text-white shadow-sm transition text-center';
+      const idleCls = 'tap-btn py-2.5 px-2 rounded-xl text-xs sm:text-[13px] font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition text-center';
+
+      btnBB.className = key === 'BB_TN' ? activeCls : idleCls;
+      btnTN.className = key === 'TN_BB' ? activeCls : idleCls;
+
+      // Tự động hoán đổi danh sách khu vực lấy hàng và nhận hàng
+      const senderAreas = key === 'BB_TN' ? AREAS_BA_BE : AREAS_THAI_NGUYEN_SEND;
+      const receiverAreas = key === 'BB_TN' ? AREAS_THAI_NGUYEN_RECV : AREAS_BA_BE;
+
+      state.senderArea = senderAreas[0];
+      state.receiverArea = receiverAreas[0];
+      renderAreaPills();
+    }
+
+    function renderAreaPills() {
+      const senderAreas = state.directionKey === 'BB_TN' ? AREAS_BA_BE : AREAS_THAI_NGUYEN_SEND;
+      const receiverAreas = state.directionKey === 'BB_TN' ? AREAS_THAI_NGUYEN_RECV : AREAS_BA_BE;
+
+      const makePill = (label, active, onClickFn) => `
+        <button type="button" onclick="${onClickFn}('${escapeHtml(label)}')"
+          class="tap-btn px-3 py-1.5 rounded-full text-xs font-bold border transition ${
+            active
+              ? 'bg-[#1D4ED8] text-white border-[#1D4ED8] shadow-sm'
+              : 'bg-white text-slate-700 border-slate-300 hover:border-blue-400'
+          }">
+          ${escapeHtml(label)}
+        </button>
+      `;
+
+      document.getElementById('sender-area-pills').innerHTML = senderAreas
+        .map(a => makePill(a, state.senderArea === a, 'selectSenderArea')).join('');
+      document.getElementById('receiver-area-pills').innerHTML = receiverAreas
+        .map(a => makePill(a, state.receiverArea === a, 'selectReceiverArea')).join('');
+    }
+
+    function selectSenderArea(area) {
+      state.senderArea = area;
+      renderAreaPills();
+    }
+
+    function selectReceiverArea(area) {
+      state.receiverArea = area;
+      renderAreaPills();
+    }
+
+    function renderGoodsPills() {
+      document.getElementById('goods-type-pills').innerHTML = GOODS_TYPES.map(g => {
+        const active = state.goodsType === g;
+        return `
+          <button type="button" onclick="selectGoodsType('${escapeHtml(g)}')"
+            class="tap-btn px-3 py-1.5 rounded-full text-xs font-bold border transition ${
+              active
+                ? 'bg-[#EA580C] text-white border-[#EA580C] shadow-sm'
+                : 'bg-white text-slate-700 border-slate-300 hover:border-orange-400'
+            }">
+            ${escapeHtml(g)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectGoodsType(g) {
+      state.goodsType = g;
+      renderGoodsPills();
+    }
+
+    function selectPayer(payer) {
+      state.payer = payer;
+      const b1 = document.getElementById('payer-btn-sender');
+      const b2 = document.getElementById('payer-btn-receiver');
+      const activeCls = 'tap-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-[#1D4ED8] bg-[#1D4ED8] text-white shadow-sm transition';
+      const idleCls = 'tap-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition';
+      b1.className = payer === 'Người gửi trả' ? activeCls : idleCls;
+      b2.className = payer === 'Người nhận trả' ? activeCls : idleCls;
+    }
+
+    function updateCodHint() {
+      const val = document.getElementById('inp-cod-amount').value.trim();
+      const hint = document.getElementById('cod-format-hint');
+      const num = Number(val);
+      if (num > 0) {
+        hint.textContent = `Số tiền thu hộ: ${num.toLocaleString('vi-VN')} VNĐ`;
+        hint.classList.remove('hidden');
+      } else {
+        hint.classList.add('hidden');
+      }
+    }
+
+    // Nén ảnh kiện hàng bằng HTML5 Canvas (tối đa 1024px, JPEG 0.72)
+    function handlePhotoSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const MAX_DIM = 1024;
+          let w = img.width;
+          let h = img.height;
+          if (w > MAX_DIM || h > MAX_DIM) {
+            if (w >= h) {
+              h = Math.round((h * MAX_DIM) / w);
+              w = MAX_DIM;
+            } else {
+              w = Math.round((w * MAX_DIM) / h);
+              h = MAX_DIM;
+            }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          const base64Only = dataUrl.split(',')[1] || '';
+          const approxKB = Math.round((base64Only.length * 3) / 4 / 1024);
+
+          state.photoBase64 = base64Only;
+          state.photoMime = 'image/jpeg';
+
+          document.getElementById('photo-preview-img').src = dataUrl;
+          document.getElementById('photo-size-info').textContent = `Đã nén nhẹ: ~${approxKB} KB (${w}×${h})`;
+          document.getElementById('photo-upload-box').classList.add('hidden');
+          document.getElementById('photo-preview-box').classList.remove('hidden');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearSelectedPhoto() {
+      state.photoBase64 = '';
+      state.photoMime = '';
+      document.getElementById('inp-photo-file').value = '';
+      document.getElementById('photo-preview-img').src = '';
+      document.getElementById('photo-preview-box').classList.add('hidden');
+      document.getElementById('photo-upload-box').classList.remove('hidden');
+    }
+
+    // Xử lý gửi đơn
+    async function handleOrderSubmit(e) {
+      e.preventDefault();
+
+      const senderPhone = document.getElementById('inp-sender-phone').value.trim().replace(/\D/g, '');
+      const pickupAddress = document.getElementById('inp-pickup-address').value.trim();
+      const receiverInfo = document.getElementById('inp-receiver-info').value.trim();
+      const shipDate = document.getElementById('inp-ship-date').value;
+      const tripSlot = document.getElementById('inp-trip-slot').value;
+      const codAmount = Number(document.getElementById('inp-cod-amount').value || 0);
+      const note = document.getElementById('inp-note').value.trim();
+
+      if (!/^0[35789][0-9]{8}$/.test(senderPhone)) {
+        showToast('SĐT người gửi không hợp lệ (cần 10 số, bắt đầu bằng 03, 05, 07, 08, 09).', 'error');
+        document.getElementById('inp-sender-phone').focus();
+        return;
+      }
+
+      const direction = state.directionKey === 'BB_TN' ? 'Ba Bể → Thái Nguyên' : 'Thái Nguyên → Ba Bể';
+      const orderPayload = {
+        id: generateOrderId(),
+        direction,
+        shipDate,
+        tripSlot,
+        senderArea: state.senderArea,
+        senderPhone,
+        pickupAddress,
+        receiverArea: state.receiverArea,
+        receiverInfo,
+        goodsType: state.goodsType,
+        payer: state.payer,
+        codAmount,
+        note,
+        photoBase64: state.photoBase64,
+        photoMime: state.photoMime
+      };
+
+      const btn = document.getElementById('btn-submit-order');
+      const spinner = document.getElementById('submit-spinner');
+      const btnText = document.getElementById('submit-btn-text');
+      btn.disabled = true;
+      spinner.classList.remove('hidden');
+      btnText.textContent = state.photoBase64 ? 'ĐANG TẢI ẢNH & GỬI ĐƠN...' : 'ĐANG GỬI ĐƠN HÀNG...';
+
+      try {
+        let savedOrder = {
+          ...orderPayload,
+          createdAt: new Date().toISOString(),
+          status: 'Chờ lấy hàng',
+          freightFee: 0,
+          driverNote: '',
+          photoUrl: state.photoBase64 ? `data:${state.photoMime};base64,${state.photoBase64}` : ''
+        };
+
+        if (isOnlineMode()) {
+          const res = await apiPost({ action: 'create', order: orderPayload });
+          if (!res || !res.ok) throw new Error((res && res.error) || 'Không thể lưu đơn lên hệ thống');
+          if (res.order) savedOrder = { ...savedOrder, ...res.order };
+        } else {
+          const demo = getDemoOrders();
+          demo.unshift(savedOrder);
+          saveDemoOrders(demo);
+        }
+
+        // Lưu lịch sử trên máy khách (không lưu chuỗi base64 quá lớn nếu đã có link Drive)
+        const localCopy = { ...savedOrder };
+        delete localCopy.photoBase64;
+        saveMyOrder(localCopy);
+
+        openWaybillModal(savedOrder);
+        showToast('Đặt gửi hàng thành công!', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Lỗi gửi đơn: ' + (err.message || 'Vui lòng thử lại'), 'error');
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add('hidden');
+        btnText.textContent = 'XÁC NHẬN ĐẶT GỬI HÀNG';
+      }
+    }
+
+    function openWaybillModal(order) {
+      state.activeOrder = order;
+      document.getElementById('wb-id').textContent = order.id;
+      document.getElementById('wb-dir').textContent = order.direction;
+      document.getElementById('wb-trip').textContent = `${order.tripSlot} - ${formatDateVN(order.shipDate)}`;
+      document.getElementById('wb-pickup').textContent = `${order.senderArea} (${order.pickupAddress})`;
+      document.getElementById('wb-sender-phone').textContent = order.senderPhone;
+      document.getElementById('wb-receiver').textContent = `${order.receiverArea} — ${order.receiverInfo}`;
+      document.getElementById('wb-goods').textContent = order.goodsType;
+      document.getElementById('wb-payer').textContent = order.payer;
+      document.getElementById('wb-cod').textContent = Number(order.codAmount) > 0 ? formatVND(order.codAmount) : 'Không có';
+
+      const noteRow = document.getElementById('wb-note-row');
+      if (order.note) {
+        document.getElementById('wb-note').textContent = order.note;
+        noteRow.classList.remove('hidden');
+      } else {
+        noteRow.classList.add('hidden');
+      }
+
+      const photoWrap = document.getElementById('wb-photo-wrap');
+      const imgSrc = order.photoUrl || (order.photoBase64 ? `data:${order.photoMime || 'image/jpeg'};base64,${order.photoBase64}` : '');
+      if (imgSrc) {
+        document.getElementById('wb-photo-img').src = imgSrc;
+        photoWrap.classList.remove('hidden');
+      } else {
+        photoWrap.classList.add('hidden');
+      }
+
+      const m = document.getElementById('modal-waybill');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function buildZaloOrderMessage(o) {
+      return `🚚 PHIẾU GỬI HÀNG - ${CONFIG.APP_NAME}
+🔖 Mã đơn: ${o.id}
+📍 Chiều: ${o.direction}
+⏰ Chuyến: ${o.tripSlot} | Ngày ${formatDateVN(o.shipDate)}
+📤 Lấy hàng: ${o.senderArea} - ${o.pickupAddress} (SĐT: ${o.senderPhone})
+📥 Giao hàng: ${o.receiverArea} - ${o.receiverInfo}
+📦 Loại hàng: ${o.goodsType} | Cước: ${o.payer}
+💰 Thu hộ COD: ${Number(o.codAmount) > 0 ? formatVND(o.codAmount) : 'Không'}${o.note ? `\n📝 Ghi chú: ${o.note}` : ''}`;
+    }
+
+    function sendWaybillViaZalo() {
+      if (!state.activeOrder) return;
+      copyText(buildZaloOrderMessage(state.activeOrder), 'Đã sao chép phiếu! Dán vào Zalo nhà xe vừa mở.');
+      setTimeout(() => {
+        window.open(`https://zalo.me/${CONFIG.ZALO_PHONE}`, '_blank');
+      }, 500);
+    }
+
+    function copyActiveOrderCode() {
+      if (!state.activeOrder) return;
+      copyText(state.activeOrder.id, `Đã sao chép mã đơn ${state.activeOrder.id}`);
+    }
+
+    function resetAndNewOrder() {
+      closeModal('modal-waybill');
+      document.getElementById('inp-pickup-address').value = '';
+      document.getElementById('inp-receiver-info').value = '';
+      document.getElementById('inp-cod-amount').value = '';
+      document.getElementById('inp-note').value = '';
+      updateCodHint();
+      clearSelectedPhoto();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 6. LOGIC TAB 2: TRA CỨU ĐƠN
+    // =========================================================================
+    function getStatusBadge(status) {
+      const map = {
+        'Chờ lấy hàng': 'bg-amber-100 text-amber-800 border-amber-300',
+        'Đã lấy hàng': 'bg-sky-100 text-blue-800 border-sky-300',
+        'Đang vận chuyển': 'bg-indigo-100 text-indigo-800 border-indigo-300',
+        'Đã giao hàng': 'bg-emerald-100 text-emerald-800 border-emerald-300',
+        'Đã hủy': 'bg-slate-200 text-slate-600 border-slate-300'
+      };
+      return `<span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border ${map[status] || map['Chờ lấy hàng']}">${escapeHtml(status || 'Chờ lấy hàng')}</span>`;
+    }
+
+    async function handleLookup() {
+      const q = document.getElementById('lookup-query').value.trim();
+      const box = document.getElementById('lookup-results');
+      box.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-500 border border-slate-200">Đang tra cứu vận đơn...</div>`;
+
+      try {
+        let list = [];
+        if (q && isOnlineMode()) {
+          const res = await apiGet({ action: 'lookup', q });
+          if (res && res.ok) list = res.data || [];
+        } else if (q) {
+          const ql = q.toLowerCase();
+          const digits = q.replace(/\D/g, '');
+          const combined = [...getDemoOrders()];
+          getMyOrders().forEach(m => { if (!combined.some(c => c.id === m.id)) combined.unshift(m); });
+          list = combined.filter(o =>
+            String(o.id || '').toLowerCase().includes(ql) ||
+            (digits && (String(o.senderPhone || '').includes(digits) || String(o.receiverInfo || '').replace(/\D/g, '').includes(digits)))
+          );
+        } else {
+          const mine = getMyOrders();
+          const demo = getDemoOrders();
+          list = mine.map(m => demo.find(d => d.id === m.id) || m);
+        }
+
+        if (!list.length) {
+          box.innerHTML = `
+            <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 space-y-1">
+              <p class="text-sm font-bold text-slate-700">Chưa tìm thấy vận đơn nào</p>
+              <p class="text-xs text-slate-400">Hãy nhập Mã vận đơn (GH-...) hoặc Số điện thoại người gửi/nhận.</p>
+            </div>`;
+          return;
+        }
+
+        box.innerHTML = list.map(o => `
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between gap-2 border-b border-dashed border-slate-200 pb-2">
+              <div>
+                <span class="font-extrabold text-[#1E40AF]">${escapeHtml(o.id)}</span>
+                <span class="text-[11px] text-slate-400 ml-1">• ${escapeHtml(o.tripSlot)} (${formatDateVN(o.shipDate)})</span>
+              </div>
+              ${getStatusBadge(o.status)}
+            </div>
+
+            <div class="space-y-1 text-slate-700">
+              <p class="font-bold text-slate-800">${escapeHtml(o.direction)} • <span class="text-orange-600">${escapeHtml(o.goodsType)}</span></p>
+              <p><strong>Lấy hàng:</strong> ${escapeHtml(o.senderArea)} (${escapeHtml(o.pickupAddress)})</p>
+              <p><strong>Giao hàng:</strong> ${escapeHtml(o.receiverArea)} — ${escapeHtml(o.receiverInfo)}</p>
+              <p><strong>Thanh toán:</strong> ${escapeHtml(o.payer)}</p>
+            </div>
+
+            <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-2.5 space-y-1">
+              <div class="flex justify-between">
+                <span class="text-slate-600">Cước xe nhà xe báo:</span>
+                <strong class="text-[#1D4ED8]">${Number(o.freightFee) > 0 ? formatVND(o.freightFee) : 'Đang cập nhật'}</strong>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Tiền thu hộ COD:</span>
+                <strong class="text-red-600">${Number(o.codAmount) > 0 ? formatVND(o.codAmount) : 'Không có'}</strong>
+              </div>
+              ${o.driverNote ? `<p class="text-slate-700 pt-1 border-t border-blue-100"><strong>Ghi chú nhà xe:</strong> ${escapeHtml(o.driverNote)}</p>` : ''}
+            </div>
+
+            ${o.photoUrl ? `
+              <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50 flex justify-center">
+                <img src="${escapeHtml(o.photoUrl)}" alt="Ảnh kiện hàng" class="max-h-36 object-contain cursor-pointer" onclick="openZoomPhoto(this.src)" />
+              </div>
+            ` : ''}
+
+            ${o.status === 'Chờ lấy hàng' ? `
+              <div class="pt-1 flex justify-end">
+                <button type="button" onclick="promptCancelOrder('${escapeHtml(o.id)}')" class="tap-btn bg-red-50 hover:bg-red-100 text-red-600 font-bold px-3.5 py-2 rounded-xl text-xs">
+                  Hủy đơn này
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `).join('');
+      } catch (err) {
+        console.error(err);
+        box.innerHTML = `<div class="bg-red-50 text-red-600 border border-red-200 rounded-2xl p-4 text-xs font-bold text-center">Lỗi tra cứu dữ liệu. Vui lòng thử lại sau.</div>`;
+      }
+    }
+
+    function promptCancelOrder(id) {
+      state.pendingCancelId = id;
+      document.getElementById('cancel-order-id').textContent = id;
+      const m = document.getElementById('modal-cancel');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    async function confirmCancelOrder() {
+      const id = state.pendingCancelId;
+      if (!id) return;
+      closeModal('modal-cancel');
+
+      try {
+        if (isOnlineMode()) {
+          const res = await apiPost({ action: 'cancel', id });
+          if (!res || !res.ok) throw new Error((res && res.error) || 'Không thể hủy đơn');
+        } else {
+          const demo = getDemoOrders().map(o => o.id === id ? { ...o, status: 'Đã hủy' } : o);
+          saveDemoOrders(demo);
+        }
+
+        const mine = getMyOrders().map(o => o.id === id ? { ...o, status: 'Đã hủy' } : o);
+        localStorage.setItem(STORAGE_KEYS.MY_ORDERS, JSON.stringify(mine));
+        updateNavBadge();
+        showToast(`Đã hủy vận đơn ${id}.`, 'info');
+        handleLookup();
+      } catch (err) {
+        showToast('Không thể hủy đơn: ' + err.message, 'error');
+      } finally {
+        state.pendingCancelId = null;
+      }
+    }
+
+    // =========================================================================
+    // 7. LOGIC TAB 3: NHÀ XE & QR
+    // =========================================================================
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('admin-pin-input').value.trim();
+      if (!pin) return;
+
+      const btn = document.getElementById('btn-admin-login');
+      btn.disabled = true;
+      btn.textContent = 'Đang xác thực...';
+
+      try {
+        if (isOnlineMode()) {
+          const res = await apiPost({ action: 'adminList', pin });
+          if (!res || !res.ok) {
+            showToast((res && res.error) || 'Sai mã PIN quản trị!', 'error');
+            return;
+          }
+          state.adminOrders = res.data || [];
+        } else {
+          if (pin !== CONFIG.DEMO_ADMIN_PIN) {
+            showToast(`Sai mã PIN! (Demo PIN: ${CONFIG.DEMO_ADMIN_PIN})`, 'error');
+            return;
+          }
+          state.adminOrders = getDemoOrders();
+        }
+
+        state.adminPin = pin;
+        state.adminUnlocked = true;
+        sessionStorage.setItem(STORAGE_KEYS.ADMIN_PIN_SESSION, pin);
+        showAdminPanel();
+        showToast('Đăng nhập quản trị thành công!', 'success');
+      } catch (err) {
+        showToast('Lỗi kết nối máy chủ quản trị.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Đăng nhập Quản trị';
+      }
+    }
+
+    function showAdminPanel() {
+      document.getElementById('admin-lock').classList.add('hidden');
+      document.getElementById('admin-panel').classList.remove('hidden');
+      document.getElementById('admin-pin-input').value = '';
+      switchAdminSubTab(state.adminSubTab || 'orders');
+    }
+
+    function handleAdminLogout() {
+      state.adminUnlocked = false;
+      state.adminPin = '';
+      sessionStorage.removeItem(STORAGE_KEYS.ADMIN_PIN_SESSION);
+      document.getElementById('admin-panel').classList.add('hidden');
+      document.getElementById('admin-lock').classList.remove('hidden');
+      showToast('Đã đăng xuất khu vực Nhà xe.', 'info');
+    }
+
+    function switchAdminSubTab(sub) {
+      state.adminSubTab = sub;
+      ['orders', 'qr'].forEach(s => {
+        document.getElementById(`admin-sub-${s}`).classList.toggle('hidden', s !== sub);
+        const btn = document.getElementById(`subtab-btn-${s}`);
+        btn.className = s === sub
+          ? 'py-2 rounded-xl text-xs font-extrabold bg-[#1D4ED8] text-white shadow-sm transition'
+          : 'py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition';
+      });
+
+      if (sub === 'orders') renderAdminOrders();
+      if (sub === 'qr') generateQRPoster();
+    }
+
+    async function loadAdminOrders(notify = false) {
+      if (!state.adminUnlocked) return;
+      try {
+        if (isOnlineMode()) {
+          const res = await apiPost({ action: 'adminList', pin: state.adminPin });
+          if (res && res.ok) state.adminOrders = res.data || [];
+        } else {
+          state.adminOrders = getDemoOrders();
+        }
+        renderAdminOrders();
+        if (notify) showToast('Đã làm mới danh sách đơn hàng!', 'success');
+      } catch (e) {
+        showToast('Không thể tải lại danh sách đơn.', 'error');
+      }
+    }
+
+    function getFilteredAdminOrders() {
+      const fDir = document.getElementById('filter-dir').value;
+      const fStatus = document.getElementById('filter-status').value;
+      const fSearch = document.getElementById('filter-search').value.trim().toLowerCase();
+
+      return (state.adminOrders || []).filter(o => {
+        if (fDir !== 'ALL' && o.direction !== fDir) return false;
+        if (fStatus !== 'ALL' && o.status !== fStatus) return false;
+        if (fSearch) {
+          const hay = `${o.id} ${o.senderPhone} ${o.pickupAddress} ${o.receiverInfo} ${o.senderArea} ${o.receiverArea}`.toLowerCase();
+          if (!hay.includes(fSearch)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderAdminOrders() {
+      const all = state.adminOrders || [];
+      const activeOrders = all.filter(o => o.status !== 'Đã hủy');
+      const totalCod = activeOrders.reduce((sum, o) => sum + (Number(o.codAmount) || 0), 0);
+
+      document.getElementById('stat-total').textContent = all.length;
+      document.getElementById('stat-pending').textContent = all.filter(o => o.status === 'Chờ lấy hàng').length;
+      document.getElementById('stat-cod').textContent = formatVND(totalCod);
+
+      const list = getFilteredAdminOrders();
+      const box = document.getElementById('admin-orders-list');
+
+      if (!list.length) {
+        box.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-400 border border-slate-200">Không có đơn hàng nào khớp bộ lọc.</div>`;
+        return;
+      }
+
+      const statuses = ['Chờ lấy hàng', 'Đã lấy hàng', 'Đang vận chuyển', 'Đã giao hàng', 'Đã hủy'];
+
+      box.innerHTML = list.map(o => {
+        const sid = escapeHtml(o.id);
+        return `
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 space-y-2.5 text-xs">
+            <div class="flex items-start justify-between gap-2 border-b border-dashed border-slate-200 pb-2">
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="font-extrabold text-[#1E40AF]">${sid}</span>
+                  <span class="text-[10px] font-bold bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full">${escapeHtml(o.goodsType)}</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(o.direction)} • ${escapeHtml(o.tripSlot)} (${formatDateVN(o.shipDate)})</p>
+              </div>
+              <a href="tel:${escapeHtml(o.senderPhone)}" class="tap-btn shrink-0 bg-emerald-600 text-white font-bold px-2.5 py-1.5 rounded-lg text-[11px]">
+                📞 Gọi gửi
+              </a>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-2.5 space-y-1 text-slate-700 border border-slate-100">
+              <p><strong>Lấy:</strong> ${escapeHtml(o.senderArea)} — ${escapeHtml(o.pickupAddress)} (<strong>${escapeHtml(o.senderPhone)}</strong>)</p>
+              <p><strong>Giao:</strong> ${escapeHtml(o.receiverArea)} — ${escapeHtml(o.receiverInfo)}</p>
+              <p><strong>Cước:</strong> ${escapeHtml(o.payer)} | <strong>COD:</strong> <span class="text-red-600 font-bold">${Number(o.codAmount) > 0 ? formatVND(o.codAmount) : '0đ'}</span></p>
+              ${o.note ? `<p class="text-amber-800"><strong>Khách ghi chú:</strong> ${escapeHtml(o.note)}</p>` : ''}
+            </div>
+
+            ${o.photoUrl ? `
+              <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50 flex justify-center">
+                <img src="${escapeHtml(o.photoUrl)}" alt="Ảnh hàng" class="max-h-36 object-contain cursor-pointer" onclick="openZoomPhoto(this.src)" />
+              </div>
+            ` : ''}
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-0.5">Trạng thái</label>
+                <select id="adm-st-${sid}" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-2 text-xs font-bold text-slate-800">
+                  ${statuses.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-0.5">Cước xe (VNĐ)</label>
+                <input type="number" id="adm-fee-${sid}" value="${Number(o.freightFee) || ''}" placeholder="VD: 50000" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 text-xs font-bold text-[#1D4ED8]" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 uppercase mb-0.5">Ghi chú tài xế</label>
+              <input type="text" id="adm-note-${sid}" value="${escapeHtml(o.driverNote || '')}" placeholder="VD: Đã lên xe 20C-128.68, giao chiều..." class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 text-xs" />
+            </div>
+
+            <button type="button" onclick="saveAdminUpdate('${sid}')" class="tap-btn w-full bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-extrabold py-2.5 rounded-xl text-xs shadow-sm">
+              Lưu cập nhật
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function saveAdminUpdate(id) {
+      const status = document.getElementById(`adm-st-${id}`).value;
+      const freightFee = Number(document.getElementById(`adm-fee-${id}`).value || 0);
+      const driverNote = document.getElementById(`adm-note-${id}`).value.trim();
+
+      try {
+        if (isOnlineMode()) {
+          const res = await apiPost({ action: 'update', pin: state.adminPin, id, status, freightFee, driverNote });
+          if (!res || !res.ok) throw new Error((res && res.error) || 'Cập nhật thất bại');
+        } else {
+          const demo = getDemoOrders().map(o => o.id === id ? { ...o, status, freightFee, driverNote } : o);
+          saveDemoOrders(demo);
+        }
+
+        state.adminOrders = state.adminOrders.map(o => o.id === id ? { ...o, status, freightFee, driverNote } : o);
+        const mine = getMyOrders().map(o => o.id === id ? { ...o, status, freightFee, driverNote } : o);
+        localStorage.setItem(STORAGE_KEYS.MY_ORDERS, JSON.stringify(mine));
+
+        renderAdminOrders();
+        showToast(`Đã cập nhật đơn ${id}!`, 'success');
+      } catch (err) {
+        showToast('Lỗi cập nhật: ' + err.message, 'error');
+      }
+    }
+
+    function copyTripListForDrivers() {
+      const list = getFilteredAdminOrders().filter(o => o.status !== 'Đã hủy');
+      if (!list.length) {
+        showToast('Không có đơn hàng nào để sao chép.', 'info');
+        return;
+      }
+      let txt = `🚚 DANH SÁCH HÀNG GỬI (${list.length} đơn)\n`;
+      txt += `━━━━━━━━━━━━━━━━━━━━\n`;
+      list.forEach((o, i) => {
+        txt += `${i + 1}. [${o.id}] ${o.direction} (${o.tripSlot})\n`;
+        txt += `   • Lấy: ${o.senderArea} - ${o.pickupAddress} (${o.senderPhone})\n`;
+        txt += `   • Giao: ${o.receiverArea} - ${o.receiverInfo}\n`;
+        txt += `   • Hàng: ${o.goodsType} | ${o.payer}${Number(o.freightFee) > 0 ? ' (' + formatVND(o.freightFee) + ')' : ''}\n`;
+        if (Number(o.codAmount) > 0) txt += `   • THU HỘ COD: ${formatVND(o.codAmount)}\n`;
+        if (o.note) txt += `   • Ghi chú: ${o.note}\n`;
+      });
+      copyText(txt, 'Đã sao chép danh sách chuyến! Bạn có thể dán vào nhóm Zalo tài xế.');
+    }
+
+    // Tạo mã QR với fallback ảnh API nếu thư viện gặp sự cố
+    function generateQRPoster() {
+      const inp = document.getElementById('qr-url-input');
+      let url = inp.value.trim();
+      if (!url) {
+        url = window.location.href.startsWith('http') ? window.location.href : 'https://babevip.github.io/gui-hang/';
+        inp.value = url;
+      }
+
+      const box = document.getElementById('qr-canvas-box');
+      box.innerHTML = '';
+
+      try {
+        if (typeof QRCode !== 'undefined') {
+          new QRCode(box, {
+            text: url,
+            width: 190,
+            height: 190,
+            colorDark: '#1E3A8A',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.H
+          });
+        } else {
+          throw new Error('QRCode lib missing');
+        }
+      } catch (e) {
+        const img = document.createElement('img');
+        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=190x190&data=${encodeURIComponent(url)}`;
+        img.alt = 'Mã QR Đặt Gửi Hàng';
+        img.className = 'w-[190px] h-[190px]';
+        box.appendChild(img);
+      }
+    }
+
+    // =========================================================================
+    // 8. KHỞI TẠO ỨNG DỤNG
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      // Đổ thông tin từ CONFIG
+      document.getElementById('hdr-app-name').textContent = CONFIG.APP_NAME;
+      document.getElementById('hdr-subtitle').textContent = CONFIG.SUBTITLE;
+      document.getElementById('hdr-call-btn').href = `tel:${CONFIG.HOTLINE}`;
+      document.getElementById('poster-app-name').textContent = CONFIG.APP_NAME;
+      document.getElementById('poster-subtitle').textContent = CONFIG.SUBTITLE;
+      document.getElementById('poster-hotline').textContent = CONFIG.HOTLINE_DISPLAY;
+
+      // Trạng thái kết nối
+      const badge = document.getElementById('conn-badge');
+      if (isOnlineMode()) {
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span><span>Trực tuyến</span>`;
+      } else {
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span><span>Dùng thử</span>`;
+        seedDemoOrdersIfEmpty();
+      }
+
+      // Ngày gửi mặc định hôm nay
+      const today = getTodayISO();
+      const dateInp = document.getElementById('inp-ship-date');
+      dateInp.value = today;
+      dateInp.min = today;
+
+      // Khởi tạo các nút chọn
+      selectDirection('BB_TN');
+      renderGoodsPills();
+      selectPayer('Người gửi trả');
+      updateNavBadge();
+
+      // Khôi phục phiên Admin nếu có
+      const savedPin = sessionStorage.getItem(STORAGE_KEYS.ADMIN_PIN_SESSION);
+      if (savedPin) {
+        state.adminPin = savedPin;
+        state.adminUnlocked = true;
+        showAdminPanel();
+        loadAdminOrders(false);
+      }
+    });
+  </script>
+</body>
+</html>
