@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>XE DỊCH VỤ DU LỊCH | Xe 4 - 16 - 29 Chỗ Hợp Đồng</title>
+
+  <!-- Google Fonts: Be Vietnam Pro (Sắc nét cho tiếng Việt) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- QRCode.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+          },
+          colors: {
+            royal: {
+              50: '#eef6ff',
+              100: '#d9eaff',
+              200: '#bcdaff',
+              600: '#0D559B',
+              700: '#083E73',
+              800: '#062f59',
+              900: '#042242',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#F2A900',
+              600: '#d99300',
+            },
+            hotred: {
+              500: '#dc2626',
+              600: '#C62828',
+              700: '#991b1b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #e6edf5;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Hiệu ứng nút chạm trên di động */
+    .tap-btn {
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tap-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    /* Ẩn thanh cuộn ngang cho dải gợi ý */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Hiệu ứng Toast thông báo */
+    @keyframes slideDownFade {
+      from { transform: translate(-50%, -120%); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+    .toast-enter {
+      animation: slideDownFade 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Chế độ in ấn chuẩn A5/A4: Chỉ in duy nhất Áp phích QR */
+    @media print {
+      @page {
+        size: A5 portrait;
+        margin: 6mm;
+      }
+      body {
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body * {
+        visibility: hidden !important;
+      }
+      #qr-poster-area, #qr-poster-area * {
+        visibility: visible !important;
+      }
+      #qr-poster-area {
+        position: fixed !important;
+        inset: 0 !important;
+        margin: auto !important;
+        width: 100% !important;
+        max-width: 148mm !important;
+        height: fit-content !important;
+        box-shadow: none !important;
+        border: 2.5px solid #083E73 !important;
+        border-radius: 16px !important;
+        overflow: hidden !important;
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-royal-200 selection:text-royal-900">
+
+  <!-- Container hiển thị Toast (Không dùng alert/confirm trình duyệt) -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-[460px] pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- Khung ứng dụng chính (Tối ưu mobile-first, gọn gàng trên desktop) -->
+  <div class="min-h-screen max-w-[520px] mx-auto bg-[#F4F7FB] shadow-2xl relative flex flex-col pb-24">
+
+    <!-- ==================== HEADER THƯƠNG HIỆU KIỂU DANH THIẾP ==================== -->
+    <header class="bg-gradient-to-b from-royal-700 via-royal-600 to-royal-700 text-white pt-4 pb-5 px-4 relative overflow-hidden shadow-lg">
+      <!-- Dải sóng vàng-xanh trang trí lấy cảm hứng từ danh thiếp -->
+      <svg class="absolute bottom-0 left-0 w-full h-9 pointer-events-none opacity-90" viewBox="0 0 500 50" preserveAspectRatio="none">
+        <path d="M0,32 C140,56 320,4 500,24 L500,50 L0,50 Z" fill="#F2A900" opacity="0.28"></path>
+        <path d="M0,38 C160,60 340,14 500,32 L500,50 L0,50 Z" fill="#38bdf8" opacity="0.22"></path>
+      </svg>
+
+      <!-- Hàng trên: Trạng thái kết nối & Nhãn hợp đồng -->
+      <div class="relative z-10 flex items-center justify-between gap-2 mb-2.5">
+        <div id="sync-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/15 backdrop-blur-sm text-sky-100 border border-white/15">
+          <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+          <span>Chế độ Demo cục bộ</span>
+        </div>
+        <span class="text-[10px] font-bold uppercase tracking-wider bg-gold-500/20 text-gold-400 border border-gold-400/30 px-2.5 py-0.5 rounded-full">
+          Phục vụ 24/7
+        </span>
+      </div>
+
+      <!-- Tiêu đề chính kiểu danh thiếp -->
+      <div class="relative z-10 text-center">
+        <h1 id="hdr-brand" class="text-[22px] sm:text-2xl font-extrabold tracking-tight text-white drop-shadow-sm uppercase leading-tight">
+          XE DỊCH VỤ DU LỊCH
+        </h1>
+        <p id="hdr-subtitle" class="text-gold-400 font-extrabold text-sm tracking-wide mt-1 uppercase drop-shadow-sm">
+          XE 4 CHỖ • 16 CHỖ • 29 CHỖ
+        </p>
+
+        <!-- 3 dịch vụ nổi bật -->
+        <div class="flex flex-wrap items-center justify-center gap-1.5 mt-2.5 text-[11px] text-sky-50 font-medium">
+          <span class="bg-white/10 px-2.5 py-0.5 rounded-full border border-white/10">★ Tham Quan - Du Lịch</span>
+          <span class="bg-white/10 px-2.5 py-0.5 rounded-full border border-white/10">★ Đưa Đón Sân Bay</span>
+          <span class="bg-white/10 px-2.5 py-0.5 rounded-full border border-white/10">★ Cưới - Hỏi</span>
+        </div>
+      </div>
+
+      <!-- Thanh Hotline nổi bật màu đỏ kiểu danh thiếp -->
+      <div class="relative z-10 mt-3.5 bg-white rounded-2xl p-2 shadow-md border-2 border-gold-500/80">
+        <div class="grid grid-cols-2 gap-2">
+          <a id="hdr-call-1" href="tel:0983291234" class="tap-btn flex items-center justify-center gap-1.5 bg-hotred-600 hover:bg-hotred-700 text-white py-2 px-2 rounded-xl shadow-sm">
+            <span class="w-6 h-6 rounded-full bg-white text-hotred-600 flex items-center justify-center shrink-0">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+            </span>
+            <span id="hdr-phone-1" class="text-xs sm:text-sm font-extrabold tracking-tight">0983 291 234</span>
+          </a>
+          <a id="hdr-call-2" href="tel:0984923915" class="tap-btn flex items-center justify-center gap-1.5 bg-hotred-600 hover:bg-hotred-700 text-white py-2 px-2 rounded-xl shadow-sm">
+            <span class="w-6 h-6 rounded-full bg-white text-hotred-600 flex items-center justify-center shrink-0">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+            </span>
+            <span id="hdr-phone-2" class="text-xs sm:text-sm font-extrabold tracking-tight">0984 923 915</span>
+          </a>
+        </div>
+        <p id="hdr-slogan" class="text-center text-[11px] font-semibold italic text-hotred-600 mt-1.5">
+          Rất hân hạnh được phục vụ quý khách
+        </p>
+      </div>
+    </header>
+
+    <!-- Nhắc nhở chế độ Demo cục bộ -->
+    <div id="demo-banner" class="hidden mx-4 mt-3 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 text-[11px] text-amber-900 flex items-start gap-2">
+      <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <span>Đang chạy <strong>Chế độ Demo cục bộ</strong>. Để đồng bộ Google Sheets 2 chiều, vào tab <strong>Nhà xe & QR</strong> (PIN: <strong id="demo-pin-hint">1234</strong>) để gắn link Web App Google Apps Script.</span>
+    </div>
+
+    <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+    <main class="flex-1 px-4 pt-4 space-y-4">
+
+      <!-- ======================================================== -->
+      <!-- TAB 1: ĐẶT XE HỢP ĐỒNG                                   -->
+      <!-- ======================================================== -->
+      <section id="tab-book" class="space-y-4">
+        <form id="contract-form" onsubmit="handleContractSubmit(event)" class="space-y-4">
+
+          <!-- BƯỚC 1: CHỌN LOẠI DỊCH VỤ -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-6 h-6 rounded-full bg-royal-700 text-gold-400 text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
+              <h2 class="text-sm font-extrabold text-royal-800 uppercase tracking-wide">Chọn loại dịch vụ</h2>
+            </div>
+
+            <div id="service-cards" class="grid grid-cols-2 gap-2.5">
+              <!-- Render bằng JS -->
+            </div>
+          </div>
+
+          <!-- BƯỚC 2: CHỌN DÒNG XE & SỐ LƯỢNG -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3.5">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-royal-700 text-gold-400 text-xs font-extrabold flex items-center justify-center shrink-0">2</span>
+              <h2 class="text-sm font-extrabold text-royal-800 uppercase tracking-wide">Chọn dòng xe & Số lượng</h2>
+            </div>
+
+            <div id="vehicle-cards" class="space-y-2.5">
+              <!-- Render bằng JS -->
+            </div>
+
+            <!-- Bộ tăng giảm số lượng xe -->
+            <div class="flex items-center justify-between bg-[#F4F7FB] rounded-xl px-3.5 py-2.5 border border-slate-200">
+              <div>
+                <p class="text-xs font-bold text-slate-800">Số lượng xe cần đặt</p>
+                <p class="text-[11px] text-slate-500">Chọn nhiều xe khi đi đoàn lớn, cưới hỏi</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="changeVehicleCount(-1)" class="tap-btn w-9 h-9 rounded-xl bg-white border border-slate-300 text-royal-800 font-extrabold text-lg flex items-center justify-center shadow-sm hover:bg-slate-50">−</button>
+                <span id="vehicle-count-val" class="w-8 text-center text-base font-extrabold text-royal-800">1</span>
+                <button type="button" onclick="changeVehicleCount(1)" class="tap-btn w-9 h-9 rounded-xl bg-royal-700 text-white font-extrabold text-lg flex items-center justify-center shadow-sm hover:bg-royal-800">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- BƯỚC 3: HÌNH THỨC & LỘ TRÌNH -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3.5">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-royal-700 text-gold-400 text-xs font-extrabold flex items-center justify-center shrink-0">3</span>
+              <h2 class="text-sm font-extrabold text-royal-800 uppercase tracking-wide">Hình thức & Lộ trình</h2>
+            </div>
+
+            <!-- Segmented Buttons: Hình thức đi -->
+            <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+              <button type="button" onclick="selectTripMode('1 chiều')" id="mode-btn-0" class="tap-btn py-2 px-1 rounded-lg text-xs font-bold transition">1 chiều</button>
+              <button type="button" onclick="selectTripMode('2 chiều (Khứ hồi)')" id="mode-btn-1" class="tap-btn py-2 px-1 rounded-lg text-xs font-bold transition">2 chiều</button>
+              <button type="button" onclick="selectTripMode('Đi nhiều ngày')" id="mode-btn-2" class="tap-btn py-2 px-1 rounded-lg text-xs font-bold transition">Nhiều ngày</button>
+            </div>
+
+            <!-- Điểm đón -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Điểm đón khách <span class="text-hotred-600">*</span></label>
+              <input type="text" id="inp-pickup" required placeholder="Nhập địa chỉ đón (VD: Pác Ngòi, Hồ Ba Bể...)" class="w-full bg-[#F4F7FB] border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-royal-600 focus:bg-white" />
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 pb-0.5">
+                <span class="text-[10px] font-semibold text-slate-400 shrink-0">Gợi ý:</span>
+                <button type="button" onclick="fillLocation('inp-pickup','Hồ Ba Bể')" class="shrink-0 text-[11px] font-semibold bg-royal-50 text-royal-700 hover:bg-royal-100 px-2.5 py-1 rounded-full border border-royal-200/70">Hồ Ba Bể</button>
+                <button type="button" onclick="fillLocation('inp-pickup','TP. Thái Nguyên')" class="shrink-0 text-[11px] font-semibold bg-royal-50 text-royal-700 hover:bg-royal-100 px-2.5 py-1 rounded-full border border-royal-200/70">TP. Thái Nguyên</button>
+                <button type="button" onclick="fillLocation('inp-pickup','TP. Bắc Kạn')" class="shrink-0 text-[11px] font-semibold bg-royal-50 text-royal-700 hover:bg-royal-100 px-2.5 py-1 rounded-full border border-royal-200/70">TP. Bắc Kạn</button>
+                <button type="button" onclick="fillLocation('inp-pickup','Sân bay Nội Bài')" class="shrink-0 text-[11px] font-semibold bg-royal-50 text-royal-700 hover:bg-royal-100 px-2.5 py-1 rounded-full border border-royal-200/70">Sân bay Nội Bài</button>
+                <button type="button" onclick="fillLocation('inp-pickup','Hà Nội')" class="shrink-0 text-[11px] font-semibold bg-royal-50 text-royal-700 hover:bg-royal-100 px-2.5 py-1 rounded-full border border-royal-200/70">Hà Nội</button>
+              </div>
+            </div>
+
+            <!-- Điểm đến -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Điểm đến <span class="text-hotred-600">*</span></label>
+              <input type="text" id="inp-dropoff" required placeholder="Nhập điểm đến (VD: Sân bay Nội Bài, Hạ Long...)" class="w-full bg-[#F4F7FB] border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-royal-600 focus:bg-white" />
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 pb-0.5">
+                <span class="text-[10px] font-semibold text-slate-400 shrink-0">Gợi ý:</span>
+                <button type="button" onclick="fillLocation('inp-dropoff','Sân bay Nội Bài')" class="shrink-0 text-[11px] font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 px-2.5 py-1 rounded-full border border-amber-200">Sân bay Nội Bài</button>
+                <button type="button" onclick="fillLocation('inp-dropoff','Hồ Ba Bể')" class="shrink-0 text-[11px] font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 px-2.5 py-1 rounded-full border border-amber-200">Hồ Ba Bể</button>
+                <button type="button" onclick="fillLocation('inp-dropoff','TP. Thái Nguyên')" class="shrink-0 text-[11px] font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 px-2.5 py-1 rounded-full border border-amber-200">TP. Thái Nguyên</button>
+                <button type="button" onclick="fillLocation('inp-dropoff','Hà Nội')" class="shrink-0 text-[11px] font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 px-2.5 py-1 rounded-full border border-amber-200">Hà Nội</button>
+                <button type="button" onclick="fillLocation('inp-dropoff','Hạ Long')" class="shrink-0 text-[11px] font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 px-2.5 py-1 rounded-full border border-amber-200">Hạ Long</button>
+                <button type="button" onclick="fillLocation('inp-dropoff','Cao Bằng')" class="shrink-0 text-[11px] font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 px-2.5 py-1 rounded-full border border-amber-200">Cao Bằng</button>
+              </div>
+            </div>
+
+            <!-- Ngày đi & Giờ đón -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Ngày đi <span class="text-hotred-600">*</span></label>
+                <input type="date" id="inp-depart-date" required onchange="syncReturnDateMin()" class="w-full bg-[#F4F7FB] border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-royal-600 focus:bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Giờ đón dự kiến <span class="text-hotred-600">*</span></label>
+                <input type="time" id="inp-depart-time" required value="07:00" class="w-full bg-[#F4F7FB] border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-royal-600 focus:bg-white" />
+              </div>
+            </div>
+
+            <!-- Ngày về (tự hiện khi chọn 2 chiều / Đi nhiều ngày) + Số khách -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <div id="return-date-wrap" class="hidden">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Ngày về <span class="text-hotred-600">*</span></label>
+                <input type="date" id="inp-return-date" class="w-full bg-[#F4F7FB] border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-royal-600 focus:bg-white" />
+              </div>
+              <div id="passengers-wrap" class="col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Dự kiến số khách</label>
+                <input type="number" id="inp-passengers" min="1" max="500" value="12" placeholder="VD: 12 người" class="w-full bg-[#F4F7FB] border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-royal-600 focus:bg-white" />
+              </div>
+            </div>
+          </div>
+
+          <!-- BƯỚC 4: THÔNG TIN LIÊN HỆ -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3.5">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-royal-700 text-gold-400 text-xs font-extrabold flex items-center justify-center shrink-0">4</span>
+              <h2 class="text-sm font-extrabold text-royal-800 uppercase tracking-wide">Thông tin liên hệ</h2>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Họ và tên khách / Trưởng đoàn <span class="text-hotred-600">*</span></label>
+              <input type="text" id="inp-customer-name" required placeholder="VD: Nguyễn Văn Hùng" class="w-full bg-[#F4F7FB] border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-royal-600 focus:bg-white" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Số điện thoại / Zalo <span class="text-hotred-600">*</span></label>
+              <input type="tel" id="inp-customer-phone" required maxlength="11" placeholder="VD: 0983291234" class="w-full bg-[#F4F7FB] border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-royal-600 focus:bg-white" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Ghi chú thêm (Tùy chọn)</label>
+              <textarea id="inp-notes" rows="2" placeholder="VD: Trang trí xe hoa, nhiều hành lý, đón nhiều điểm, cần xuất hóa đơn VAT..." class="w-full bg-[#F4F7FB] border border-slate-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600 focus:bg-white"></textarea>
+            </div>
+
+            <!-- Nút gửi yêu cầu nổi bật -->
+            <button type="submit" id="btn-submit-contract" class="tap-btn w-full bg-gradient-to-r from-royal-700 via-royal-600 to-royal-700 hover:from-royal-800 hover:to-royal-700 text-white font-extrabold py-4 px-4 rounded-2xl shadow-lg shadow-royal-700/30 border-b-4 border-gold-500 flex items-center justify-center gap-2 text-sm sm:text-base tracking-wide">
+              <svg class="w-5 h-5 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
+              <span>GỬI YÊU CẦU ĐẶT XE & BÁO GIÁ</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- TAB 2: TRA CỨU ĐƠN                                       -->
+      <!-- ======================================================== -->
+      <section id="tab-lookup" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-2.5">
+          <h2 class="text-sm font-extrabold text-royal-800 uppercase tracking-wide">Tra cứu yêu cầu hợp đồng</h2>
+          <div class="flex gap-2">
+            <input type="text" id="lookup-input" onkeydown="if(event.key==='Enter') handleLookup()" placeholder="Nhập SĐT hoặc Mã hợp đồng (VD: HD-...)" class="flex-1 bg-[#F4F7FB] border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-royal-600 focus:bg-white" />
+            <button type="button" onclick="handleLookup()" class="tap-btn bg-royal-700 hover:bg-royal-800 text-white px-4 rounded-xl font-bold text-xs shrink-0 shadow-sm">
+              Tìm đơn
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500">Để trống và bấm <strong>Tìm đơn</strong> để xem nhanh các đơn đã gửi trên thiết bị này.</p>
+        </div>
+
+        <div id="lookup-results" class="space-y-3">
+          <!-- Render bằng JS -->
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- TAB 3: NHÀ XE & QR (BẢO VỆ BẰNG MÃ PIN)                  -->
+      <!-- ======================================================== -->
+      <section id="tab-admin" class="hidden space-y-4">
+
+        <!-- Màn hình đăng nhập mã PIN -->
+        <div id="admin-lock" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 text-center space-y-4">
+          <div class="w-16 h-16 bg-royal-50 text-royal-700 rounded-2xl flex items-center justify-center mx-auto border-2 border-royal-100">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+          </div>
+          <div>
+            <h2 class="text-base font-extrabold text-royal-800">Khu vực Nhà Xe & Quản Trị</h2>
+            <p class="text-xs text-slate-500 mt-1">Nhập mã PIN để quản lý hợp đồng, báo giá chốt xe và in áp phích QR.</p>
+          </div>
+
+          <form onsubmit="handleAdminLogin(event)" class="max-w-[270px] mx-auto space-y-3">
+            <input type="password" id="admin-pin-input" inputmode="numeric" required placeholder="Nhập mã PIN..." class="w-full text-center tracking-[0.45em] font-extrabold text-lg bg-[#F4F7FB] border-2 border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-royal-600 focus:bg-white" />
+            <label class="flex items-center justify-center gap-2 text-xs font-medium text-slate-600 cursor-pointer select-none">
+              <input type="checkbox" id="admin-remember" checked class="w-4 h-4 rounded accent-royal-700" />
+              <span>Ghi nhớ phiên đăng nhập</span>
+            </label>
+            <button type="submit" id="btn-admin-login" class="tap-btn w-full bg-royal-700 hover:bg-royal-800 text-white font-extrabold py-3 rounded-xl text-sm shadow-md">
+              Mở Khóa Quản Trị
+            </button>
+          </form>
+        </div>
+
+        <!-- Giao diện quản trị sau khi mở khóa -->
+        <div id="admin-panel" class="hidden space-y-4">
+
+          <!-- Thanh trạng thái Admin + Đăng xuất -->
+          <div class="bg-royal-800 text-white px-4 py-2.5 rounded-2xl flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span class="text-xs font-bold">Quản trị Nhà xe</span>
+            </div>
+            <button type="button" onclick="handleAdminLogout()" class="tap-btn text-xs font-bold bg-white/15 hover:bg-white/25 px-3 py-1 rounded-lg">
+              Đăng xuất
+            </button>
+          </div>
+
+          <!-- 3 Mục con trong Quản trị -->
+          <div class="grid grid-cols-3 gap-1.5 bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200">
+            <button type="button" onclick="switchAdminSubTab('orders')" id="subtab-btn-orders" class="py-2 px-1 rounded-xl text-[11px] font-extrabold transition">Hợp đồng</button>
+            <button type="button" onclick="switchAdminSubTab('qr')" id="subtab-btn-qr" class="py-2 px-1 rounded-xl text-[11px] font-bold transition">Áp phích QR</button>
+            <button type="button" onclick="switchAdminSubTab('settings')" id="subtab-btn-settings" class="py-2 px-1 rounded-xl text-[11px] font-bold transition">Cài đặt Sheets</button>
+          </div>
+
+          <!-- MỤC CON 1: QUẢN LÝ HỢP ĐỒNG -->
+          <div id="admin-sub-orders" class="space-y-3.5">
+            <!-- Thống kê nhanh -->
+            <div class="grid grid-cols-3 gap-2">
+              <div class="bg-white rounded-xl p-3 border border-slate-200 text-center shadow-sm">
+                <p class="text-[10px] font-bold text-slate-400 uppercase">Tổng đơn</p>
+                <p id="stat-total" class="text-lg font-extrabold text-royal-800 mt-0.5">0</p>
+              </div>
+              <div class="bg-amber-50 rounded-xl p-3 border border-amber-200 text-center shadow-sm">
+                <p class="text-[10px] font-bold text-amber-700 uppercase">Chờ báo giá</p>
+                <p id="stat-pending" class="text-lg font-extrabold text-amber-700 mt-0.5">0</p>
+              </div>
+              <div class="bg-sky-50 rounded-xl p-3 border border-sky-200 text-center shadow-sm">
+                <p class="text-[10px] font-bold text-royal-700 uppercase">Đã chốt</p>
+                <p id="stat-confirmed" class="text-lg font-extrabold text-royal-700 mt-0.5">0</p>
+              </div>
+            </div>
+
+            <!-- Bộ lọc & Làm mới -->
+            <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200/80 space-y-2">
+              <div class="grid grid-cols-2 gap-2">
+                <select id="filter-status" onchange="renderAdminOrders()" class="bg-[#F4F7FB] border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-700">
+                  <option value="ALL">Tất cả trạng thái</option>
+                  <option value="Chờ báo giá">Chờ báo giá</option>
+                  <option value="Đã chốt xe">Đã chốt xe</option>
+                  <option value="Hoàn thành">Hoàn thành</option>
+                  <option value="Đã hủy">Đã hủy</option>
+                </select>
+                <select id="filter-vehicle" onchange="renderAdminOrders()" class="bg-[#F4F7FB] border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-700">
+                  <option value="ALL">Tất cả dòng xe</option>
+                  <option value="Xe 4 chỗ">Xe 4 chỗ</option>
+                  <option value="Xe 16 chỗ">Xe 16 chỗ</option>
+                  <option value="Xe 29 chỗ">Xe 29 chỗ</option>
+                </select>
+              </div>
+              <button type="button" onclick="loadAdminOrders(true)" class="tap-btn w-full bg-royal-50 hover:bg-royal-100 text-royal-800 border border-royal-200 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                <svg id="admin-refresh-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+                <span>Làm mới dữ liệu từ Google Sheets</span>
+              </button>
+            </div>
+
+            <!-- Danh sách hợp đồng -->
+            <div id="admin-orders-list" class="space-y-3"></div>
+          </div>
+
+          <!-- MỤC CON 2: ÁP PHÍCH QR (CHUẨN IN A5/A4) -->
+          <div id="admin-sub-qr" class="hidden space-y-3.5">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Đường dẫn (Link) trang web đặt xe:</label>
+                <div class="flex gap-2">
+                  <input type="url" id="qr-url-input" placeholder="https://ten-cua-ban.github.io/xe-du-lich/" class="flex-1 bg-[#F4F7FB] border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-royal-600" />
+                  <button type="button" onclick="generateQRPoster()" class="tap-btn bg-royal-700 hover:bg-royal-800 text-white px-3.5 py-2 rounded-xl text-xs font-bold shrink-0">
+                    Tạo QR
+                  </button>
+                </div>
+                <p class="text-[11px] text-amber-700 mt-1.5">
+                  * Lưu ý: Hãy dán đường link <strong>GitHub Pages chính thức</strong> trước khi in áp phích dán trên xe hoặc gửi đối tác.
+                </p>
+              </div>
+
+              <!-- XEM TRƯỚC ÁP PHÍCH QR ĐỒNG BỘ DANH THIẾP -->
+              <div id="qr-poster-area" class="bg-white border-[3px] border-royal-700 rounded-2xl overflow-hidden shadow-lg text-center">
+                <!-- Đầu áp phích xanh dương đậm -->
+                <div class="bg-gradient-to-b from-royal-700 to-royal-600 text-white px-4 pt-5 pb-4 relative">
+                  <h3 id="poster-brand" class="text-2xl font-extrabold uppercase tracking-tight leading-none">XE DỊCH VỤ DU LỊCH</h3>
+                  <p id="poster-sub" class="text-gold-400 font-extrabold text-sm tracking-wide mt-1.5 uppercase">XE 4 CHỖ - 16 CHỖ - 29 CHỖ</p>
+                  <div class="mt-2.5 space-y-0.5 text-xs font-medium text-sky-50 italic">
+                    <p>★ Hợp Đồng Tham Quan - Du Lịch</p>
+                    <p>★ Đưa Đón Khách Sân Bay • Dịch Vụ Cưới - Hỏi</p>
+                  </div>
+                </div>
+                <!-- Dải vàng ánh kim ngăn cách -->
+                <div class="h-2 bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500"></div>
+
+                <!-- Phần giữa: Mã QR lớn -->
+                <div class="px-5 py-5 bg-white">
+                  <p class="text-xs font-extrabold text-royal-800 uppercase tracking-wide mb-3">
+                    QUÉT MÃ ĐẶT XE HỢP ĐỒNG - BÁO GIÁ NHANH
+                  </p>
+                  <div class="inline-block p-3.5 bg-white border-2 border-royal-200 rounded-2xl shadow-inner">
+                    <div id="qr-code-container" class="flex items-center justify-center"></div>
+                  </div>
+                  <p class="text-[11px] text-slate-500 mt-3 font-medium">
+                    Mở Camera điện thoại hoặc Zalo → Quét mã QR → Chọn xe & Nhận báo giá ngay
+                  </p>
+                </div>
+
+                <!-- Chân áp phích: Hotline đỏ nổi bật & Khẩu hiệu -->
+                <div class="bg-[#F4F7FB] border-t-2 border-dashed border-royal-200 px-4 py-3.5">
+                  <div class="inline-flex items-center gap-1.5 bg-hotred-600 text-white text-[11px] font-extrabold uppercase px-3 py-0.5 rounded-full mb-1.5">
+                    <span>Hotline / Zalo 24/7</span>
+                  </div>
+                  <p id="poster-hotlines" class="text-xl font-extrabold text-hotred-600 tracking-wide">
+                    0983 291 234 - 0984 923 915
+                  </p>
+                  <p id="poster-slogan" class="text-xs font-semibold italic text-hotred-600/90 mt-1">
+                    Rất hân hạnh được phục vụ quý khách
+                  </p>
+                </div>
+              </div>
+
+              <!-- Nút In & Tải ảnh QR -->
+              <div class="grid grid-cols-2 gap-2.5 no-print">
+                <button type="button" onclick="window.print()" class="tap-btn bg-royal-700 hover:bg-royal-800 text-white py-3 rounded-xl text-xs font-extrabold shadow-sm flex items-center justify-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z"/></svg>
+                  <span>In Áp Phích (A5/A4)</span>
+                </button>
+                <button type="button" onclick="downloadQRPng()" class="tap-btn bg-gold-500 hover:bg-gold-600 text-royal-900 py-3 rounded-xl text-xs font-extrabold shadow-sm flex items-center justify-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                  <span>Tải ảnh QR (PNG)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- MỤC CON 3: CÀI ĐẶT & ĐỒNG BỘ GOOGLE SHEETS -->
+          <div id="admin-sub-settings" class="hidden space-y-3.5">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+              <h3 class="text-sm font-extrabold text-royal-800">Kết nối Google Sheets (Apps Script API)</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Dán URL Web App Google Apps Script vào ô bên dưới để test nhanh trên trình duyệt này. Khi đưa lên GitHub Pages chạy chính thức, hãy dán cố định vào biến <code class="bg-slate-100 text-royal-800 px-1.5 py-0.5 rounded font-bold">CONFIG.GAS_API_URL</code> ở đầu thẻ script.
+              </p>
+
+              <input type="url" id="settings-gas-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-[#F4F7FB] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-royal-600 focus:bg-white" />
+
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="saveTempGasUrl()" class="tap-btn bg-royal-700 hover:bg-royal-800 text-white py-2.5 rounded-xl text-xs font-bold">
+                  Lưu & Kết nối
+                </button>
+                <button type="button" onclick="testGasConnection()" class="tap-btn bg-slate-100 hover:bg-slate-200 text-slate-800 py-2.5 rounded-xl text-xs font-bold">
+                  Kiểm tra kết nối
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+              <h3 class="text-sm font-extrabold text-royal-800">Dữ liệu mẫu chạy thử (Demo)</h3>
+              <p class="text-xs text-slate-600">
+                Nạp 3 hợp đồng mẫu (Tour Hồ Ba Bể 16 chỗ, Đón sân bay Nội Bài 4 chỗ, Đưa dâu Thái Nguyên 29 chỗ) vào bộ nhớ cục bộ để trải nghiệm đầy đủ giao diện quản lý và báo giá Zalo.
+              </p>
+              <button type="button" onclick="seedSampleContracts(true)" class="tap-btn w-full bg-gold-500 hover:bg-gold-600 text-royal-900 font-extrabold py-2.5 rounded-xl text-xs shadow-sm">
+                Nạp 3 Hợp đồng mẫu
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== BOTTOM NAVIGATION CỐ ĐỊNH ==================== -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[520px] bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-2 flex items-center justify-around z-40 shadow-[0_-4px_20px_rgba(8,62,115,0.08)]">
+      <button type="button" onclick="switchTab('book')" id="nav-book" class="tap-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl text-royal-700 font-extrabold">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+        <span class="text-[11px]">Đặt xe</span>
+      </button>
+
+      <button type="button" onclick="switchTab('lookup')" id="nav-lookup" class="tap-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 font-semibold relative">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m5.231 13.481L15 17.25m-4.5-15H5.625c-.621 0-1.125.504-1.125 1.125v16.5c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9zm3.75 11.625a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+        <span class="text-[11px]">Tra cứu đơn</span>
+        <span id="nav-badge" class="hidden absolute top-0.5 right-6 bg-hotred-600 text-white text-[9px] font-bold min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center">0</span>
+      </button>
+
+      <button type="button" onclick="switchTab('admin')" id="nav-admin" class="tap-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 font-semibold">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75zM6.75 16.5h.75v.75h-.75v-.75zM16.5 6.75h.75v.75h-.75v-.75zM13.5 13.5h.75v.75h-.75v-.75zM13.5 19.5h.75v.75h-.75v-.75zM19.5 13.5h.75v.75h-.75v-.75zM19.5 19.5h.75v.75h-.75v-.75zM16.5 16.5h.75v.75h-.75v-.75z"/></svg>
+        <span class="text-[11px]">Nhà xe & QR</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL: PHIẾU YÊU CẦU HỢP ĐỒNG ĐIỆN TỬ ==================== -->
+  <div id="modal-contract" class="fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[440px] rounded-3xl overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+      <div class="bg-gradient-to-r from-royal-700 to-royal-600 p-4 text-white text-center relative shrink-0 border-b-4 border-gold-500">
+        <button type="button" onclick="closeModal('modal-contract')" class="absolute right-3 top-3 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-sm font-bold">✕</button>
+        <p class="text-[11px] font-bold text-gold-400 uppercase tracking-widest">Đã ghi nhận yêu cầu</p>
+        <h3 class="text-lg font-extrabold mt-0.5">PHIẾU HỢP ĐỒNG ĐIỆN TỬ</h3>
+        <p class="text-xs text-sky-100 mt-1">Mã hợp đồng: <strong id="mc-id" class="text-gold-400 text-sm tracking-wider"></strong></p>
+      </div>
+
+      <div class="p-4 space-y-3 overflow-y-auto text-xs">
+        <div class="bg-[#F4F7FB] rounded-2xl p-3.5 border border-slate-200 space-y-2">
+          <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Dịch vụ:</span><strong id="mc-service" class="text-royal-800 text-right"></strong></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Dòng xe:</span><strong id="mc-vehicle" class="text-royal-800 text-right"></strong></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Hình thức:</span><strong id="mc-mode" class="text-slate-800 text-right"></strong></div>
+          <div class="flex justify-between gap-2 border-t border-dashed border-slate-300 pt-2"><span class="text-slate-500 shrink-0">Điểm đón:</span><span id="mc-pickup" class="font-semibold text-slate-800 text-right"></span></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Điểm đến:</span><span id="mc-dropoff" class="font-semibold text-slate-800 text-right"></span></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Khởi hành:</span><strong id="mc-depart" class="text-slate-800 text-right"></strong></div>
+          <div id="mc-return-row" class="hidden flex justify-between gap-2"><span class="text-slate-500 shrink-0">Ngày về:</span><strong id="mc-return" class="text-slate-800 text-right"></strong></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Số khách:</span><span id="mc-pax" class="font-semibold text-slate-800"></span></div>
+          <div class="flex justify-between gap-2 border-t border-dashed border-slate-300 pt-2"><span class="text-slate-500 shrink-0">Khách hàng:</span><strong id="mc-customer" class="text-slate-800 text-right"></strong></div>
+          <div id="mc-notes-row" class="hidden flex justify-between gap-2"><span class="text-slate-500 shrink-0">Ghi chú:</span><span id="mc-notes" class="text-amber-800 font-medium text-right"></span></div>
+        </div>
+
+        <p class="text-[11px] text-center text-slate-500 font-medium">
+          Bấm nút bên dưới để gửi ngay nội dung phiếu sang Zalo nhà xe nhận báo giá nhanh nhất:
+        </p>
+
+        <div class="space-y-2">
+          <button type="button" onclick="sendActiveContractZalo(1)" class="tap-btn w-full bg-[#0068FF] hover:bg-blue-700 text-white font-extrabold py-3 rounded-xl text-xs sm:text-sm shadow-md flex items-center justify-center gap-2">
+            <span>Gửi Zalo chốt giá (<span id="mc-zalo-1">0983 291 234</span>)</span>
+          </button>
+          <button type="button" onclick="sendActiveContractZalo(2)" class="tap-btn w-full bg-royal-700 hover:bg-royal-800 text-white font-extrabold py-2.5 rounded-xl text-xs shadow-sm flex items-center justify-center gap-2">
+            <span>Gửi Zalo (<span id="mc-zalo-2">0984 923 915</span>)</span>
+          </button>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <a id="mc-call-btn" href="tel:0983291234" class="tap-btn bg-hotred-600 hover:bg-hotred-700 text-white font-bold py-2.5 rounded-xl text-center">
+              Gọi trực tiếp
+            </a>
+            <button type="button" onclick="copyActiveContract()" class="tap-btn bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 rounded-xl">
+              Sao chép phiếu
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: XÁC NHẬN HỦY ĐƠN ==================== -->
+  <div id="modal-cancel" class="fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[340px] rounded-2xl p-5 text-center shadow-2xl space-y-3">
+      <div class="w-12 h-12 rounded-full bg-red-100 text-hotred-600 flex items-center justify-center mx-auto">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+      </div>
+      <h3 class="text-base font-extrabold text-slate-800">Hủy yêu cầu đặt xe?</h3>
+      <p class="text-xs text-slate-500">Bạn có chắc muốn hủy yêu cầu hợp đồng <strong id="cancel-id-text" class="text-slate-800"></strong> không?</p>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" onclick="closeModal('modal-cancel')" class="tap-btn py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">Quay lại</button>
+        <button type="button" onclick="confirmCancelOrder()" class="tap-btn py-2.5 rounded-xl bg-hotred-600 text-white font-bold text-xs">Đồng ý hủy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // CẤU HÌNH THƯƠNG HIỆU & ĐỒNG BỘ GOOGLE SHEETS (Sửa trực tiếp tại đây)
+    // =========================================================================
+    const CONFIG = {
+      BRAND_NAME: 'XE DỊCH VỤ DU LỊCH',
+      SUBTITLE: 'XE 4 CHỖ - 16 CHỖ - 29 CHỖ',
+      SLOGAN: 'Rất hân hạnh được phục vụ quý khách',
+      HOTLINE_1: '0983291234',
+      HOTLINE_2: '0984923915',
+      ADMIN_PIN: '1234',
+      GAS_API_URL: '' // Để trống chạy chế độ Demo localStorage; dán link Web App Google Apps Script vào đây để đồng bộ Google Sheets 2 chiều
+    };
+
+    // Danh sách 4 loại dịch vụ
+    const SERVICES = [
+      {
+        id: 'Tham quan - Du lịch',
+        desc: 'Tour gia đình, cơ quan',
+        icon: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>'
+      },
+      {
+        id: 'Đưa đón Sân bay',
+        desc: 'Nội Bài đúng giờ 24/7',
+        icon: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>'
+      },
+      {
+        id: 'Dịch vụ Cưới - Hỏi',
+        desc: 'Xe hoa, đưa đón họ hàng',
+        icon: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>'
+      },
+      {
+        id: 'Công tác / Việc riêng',
+        desc: 'Đi tỉnh, hội nghị, khám bệnh',
+        icon: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>'
+      }
+    ];
+
+    // Danh sách 3 dòng xe hợp đồng
+    const VEHICLES = [
+      {
+        id: 'Xe 4 chỗ',
+        subtitle: 'Sedan đời mới, cốp rộng, tối đa 4 khách',
+        defaultPax: 4,
+        badge: 'Gọn nhẹ',
+        svg: '<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none"><rect x="6" y="21" width="36" height="12" rx="4" fill="currentColor" opacity="0.18"/><path d="M10 21l4.5-7.5A3 3 0 0117.1 12h13.8a3 3 0 012.6 1.5L38 21M7 22h34a2 2 0 012 2v6a2 2 0 01-2 2H7a2 2 0 01-2-2v-6a2 2 0 012-2z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="13.5" cy="33" r="3.2" fill="#fff" stroke="currentColor" stroke-width="2.4"/><circle cx="34.5" cy="33" r="3.2" fill="#fff" stroke="currentColor" stroke-width="2.4"/></svg>'
+      },
+      {
+        id: 'Xe 16 chỗ',
+        subtitle: 'Ford Transit / Solati, rộng rãi, tối đa 16 khách',
+        defaultPax: 12,
+        badge: 'Phổ biến nhất',
+        svg: '<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none"><rect x="5" y="13" width="38" height="20" rx="4" fill="currentColor" opacity="0.18"/><path d="M7 13h28a4 4 0 013.8 2.7L42 22v8a2 2 0 01-2 2H7a2 2 0 01-2-2V15a2 2 0 012-2z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M5 22h37M15 13v9M25 13v9" stroke="currentColor" stroke-width="2"/><circle cx="13.5" cy="33" r="3.2" fill="#fff" stroke="currentColor" stroke-width="2.4"/><circle cx="34.5" cy="33" r="3.2" fill="#fff" stroke="currentColor" stroke-width="2.4"/></svg>'
+      },
+      {
+        id: 'Xe 29 chỗ',
+        subtitle: 'County / Thaco du lịch, tối đa 29 khách',
+        defaultPax: 25,
+        badge: 'Đoàn lớn',
+        svg: '<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none"><rect x="4" y="11" width="40" height="22" rx="4" fill="currentColor" opacity="0.18"/><rect x="4" y="11" width="40" height="21" rx="3.5" stroke="currentColor" stroke-width="2.4"/><path d="M4 22h40M13 11v11M22 11v11M31 11v11" stroke="currentColor" stroke-width="2"/><circle cx="13" cy="33.5" r="3.2" fill="#fff" stroke="currentColor" stroke-width="2.4"/><circle cx="35" cy="33.5" r="3.2" fill="#fff" stroke="currentColor" stroke-width="2.4"/></svg>'
+      }
+    ];
+
+    // Khóa lưu trữ LocalStorage / SessionStorage
+    const STORAGE_KEYS = {
+      DEMO_ORDERS: 'xdvdl_demo_orders_v1',
+      MY_ORDERS: 'xdvdl_my_orders_v1',
+      TEMP_GAS_URL: 'xdvdl_temp_gas_url_v1',
+      ADMIN_PIN_SAVED: 'xdvdl_admin_pin_v1'
+    };
+
+    // Trạng thái ứng dụng
+    const state = {
+      serviceType: SERVICES[0].id,
+      vehicleType: 'Xe 16 chỗ',
+      vehicleCount: 1,
+      tripMode: '2 chiều (Khứ hồi)',
+      activeContract: null,
+      pendingCancel: null,
+      adminUnlocked: false,
+      adminPin: '',
+      adminOrders: [],
+      adminSubTab: 'orders'
+    };
+
+    // =========================================================================
+    // HÀM TIỆN ÍCH CHUNG
+    // =========================================================================
+    function getApiUrl() {
+      const hardcoded = (CONFIG.GAS_API_URL || '').trim();
+      if (hardcoded) return hardcoded;
+      return (localStorage.getItem(STORAGE_KEYS.TEMP_GAS_URL) || '').trim();
+    }
+
+    function getDateStr(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatDateVN(isoDate) {
+      if (!isoDate) return '';
+      const parts = String(isoDate).split('-');
+      return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : isoDate;
+    }
+
+    function formatPhoneSpaces(phone) {
+      const c = String(phone || '').replace(/\D/g, '');
+      if (c.length === 10) return `${c.slice(0, 4)} ${c.slice(4, 7)} ${c.slice(7)}`;
+      return c;
+    }
+
+    function formatCurrencyVND(val) {
+      if (val === undefined || val === null || String(val).trim() === '') return '';
+      const digits = String(val).replace(/[^\d]/g, '');
+      if (!digits) return String(val);
+      return Number(digits).toLocaleString('vi-VN') + 'đ';
+    }
+
+    function generateContractId() {
+      const now = new Date();
+      const yy = String(now.getFullYear()).slice(-2);
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const rnd = Math.floor(100 + Math.random() * 900);
+      return `HD-${yy}${mm}${dd}-${rnd}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Toast đẹp mắt thay thế alert()
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const themes = {
+        success: 'bg-royal-800 text-white border-gold-500',
+        error: 'bg-hotred-600 text-white border-red-300',
+        info: 'bg-slate-800 text-white border-slate-600'
+      };
+      toast.className = `toast-enter pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border-l-4 text-xs font-bold leading-snug ${themes[type] || themes.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3400);
+    }
+
+    // Sao chép văn bản an toàn trong iFrame / Mobile (dùng execCommand)
+    function copyToClipboard(text, msg = 'Đã sao chép vào bộ nhớ tạm!') {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast(msg, 'success');
+          return true;
+        }
+      } catch (e) {
+        console.error('Copy failed:', e);
+      }
+      showToast('Không thể tự sao chép, vui lòng sao chép thủ công.', 'error');
+      return false;
+    }
+
+    // =========================================================================
+    // LƯU TRỮ CỤC BỘ & DỮ LIỆU MẪU (DEMO FALLBACK)
+    // =========================================================================
+    function getDemoOrders() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.DEMO_ORDERS);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return [];
+    }
+
+    function saveDemoOrders(list) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.DEMO_ORDERS, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function getMyOrders() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.MY_ORDERS) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveMyOrder(order) {
+      const list = getMyOrders().filter(o => o.id !== order.id);
+      list.unshift(order);
+      localStorage.setItem(STORAGE_KEYS.MY_ORDERS, JSON.stringify(list.slice(0, 30)));
+      updateNavBadge();
+    }
+
+    function updateNavBadge() {
+      const activeCount = getMyOrders().filter(o => o.status !== 'Đã hủy' && o.status !== 'Hoàn thành').length;
+      const badge = document.getElementById('nav-badge');
+      if (activeCount > 0) {
+        badge.textContent = activeCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    // Nạp 3 hợp đồng mẫu (Tour Hồ Ba Bể 16 chỗ, Đón sân bay Nội Bài 4 chỗ, Đưa dâu Thái Nguyên 29 chỗ)
+    function seedSampleContracts(notify = false) {
+      const samples = [
+        {
+          id: 'HD-261206-101',
+          createdAt: new Date().toISOString(),
+          serviceType: 'Tham quan - Du lịch',
+          vehicleType: 'Xe 16 chỗ',
+          vehicleCount: 1,
+          tripMode: '2 chiều (Khứ hồi)',
+          pickup: 'TP. Thái Nguyên',
+          dropoff: 'Hồ Ba Bể',
+          departDate: getDateStr(1),
+          departTime: '06:30',
+          returnDate: getDateStr(2),
+          passengers: 14,
+          customerName: 'Nguyễn Minh Tuấn',
+          customerPhone: '0912345678',
+          notes: 'Đoàn cơ quan đi du lịch 2 ngày 1 đêm, đón tại Quảng trường Võ Nguyên Giáp',
+          status: 'Đã chốt xe',
+          quotedPrice: '3200000',
+          driverInfo: 'Anh Hùng - 20B-018.68 (Ford Transit)'
+        },
+        {
+          id: 'HD-261206-205',
+          createdAt: new Date().toISOString(),
+          serviceType: 'Đưa đón Sân bay',
+          vehicleType: 'Xe 4 chỗ',
+          vehicleCount: 1,
+          tripMode: '1 chiều',
+          pickup: 'Sân bay Nội Bài',
+          dropoff: 'TP. Thái Nguyên',
+          departDate: getDateStr(1),
+          departTime: '14:30',
+          returnDate: '',
+          passengers: 3,
+          customerName: 'Trần Thị Lan Anh',
+          customerPhone: '0987654321',
+          notes: 'Chuyến bay VN214 hạ cánh lúc 14h00, có 3 vali lớn',
+          status: 'Chờ báo giá',
+          quotedPrice: '',
+          driverInfo: ''
+        },
+        {
+          id: 'HD-261206-309',
+          createdAt: new Date().toISOString(),
+          serviceType: 'Dịch vụ Cưới - Hỏi',
+          vehicleType: 'Xe 29 chỗ',
+          vehicleCount: 2,
+          tripMode: '2 chiều (Khứ hồi)',
+          pickup: 'TP. Bắc Kạn',
+          dropoff: 'TP. Thái Nguyên',
+          departDate: getDateStr(3),
+          departTime: '07:00',
+          returnDate: getDateStr(3),
+          passengers: 52,
+          customerName: 'Ông Lê Văn Cường',
+          customerPhone: '0978112233',
+          notes: 'Đưa dâu 2 xe 29 chỗ, dán chữ Hỷ đầu xe, đi sáng về chiều trong ngày',
+          status: 'Chờ báo giá',
+          quotedPrice: '',
+          driverInfo: ''
+        }
+      ];
+
+      const existing = getDemoOrders();
+      const existingIds = new Set(existing.map(x => x.id));
+      const merged = [...existing];
+      samples.forEach(s => {
+        if (!existingIds.has(s.id)) merged.unshift(s);
+      });
+      saveDemoOrders(merged);
+
+      if (notify) {
+        showToast('Đã nạp 3 hợp đồng mẫu (16 chỗ, 4 chỗ, 29 chỗ) thành công!', 'success');
+        if (state.adminUnlocked) loadAdminOrders(false);
+      }
+    }
+
+    // =========================================================================
+    // HỢP ĐỒNG API ĐỒNG BỘ GOOGLE APPS SCRIPT (PHƯƠNG ÁN 2)
+    // =========================================================================
+    async function apiGet(params) {
+      const url = getApiUrl();
+      const qs = new URLSearchParams(params).toString();
+      const res = await fetch(`${url}?${qs}`, { method: 'GET' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    async function apiPost(bodyObj) {
+      const url = getApiUrl();
+      // Dùng text/plain để tránh lỗi CORS preflight với Google Apps Script
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(bodyObj)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    function updateConnectionUI() {
+      const isOnline = Boolean(getApiUrl());
+      const badge = document.getElementById('sync-badge');
+      const banner = document.getElementById('demo-banner');
+      if (isOnline) {
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>Trực tuyến Google Sheets</span>`;
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/25 text-emerald-100 border border-emerald-400/40';
+        banner.classList.add('hidden');
+      } else {
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-gold-400"></span><span>Chế độ Demo cục bộ</span>`;
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/15 text-sky-100 border border-white/15';
+        banner.classList.remove('hidden');
+      }
+    }
+
+    // =========================================================================
+    // ĐIỀU HƯỚNG 3 TAB CHÍNH
+    // =========================================================================
+    function switchTab(tab) {
+      ['book', 'lookup', 'admin'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          btn.classList.remove('text-slate-400', 'font-semibold');
+          btn.classList.add('text-royal-700', 'font-extrabold');
+        } else {
+          btn.classList.remove('text-royal-700', 'font-extrabold');
+          btn.classList.add('text-slate-400', 'font-semibold');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (tab === 'lookup') handleLookup();
+      if (tab === 'admin' && state.adminUnlocked) {
+        if (state.adminSubTab === 'orders') loadAdminOrders(false);
+        if (state.adminSubTab === 'qr') generateQRPoster();
+      }
+    }
+
+    // =========================================================================
+    // TAB 1: ĐẶT XE HỢP ĐỒNG
+    // =========================================================================
+    function renderServiceCards() {
+      const box = document.getElementById('service-cards');
+      box.innerHTML = SERVICES.map(s => {
+        const active = state.serviceType === s.id;
+        return `
+          <button type="button" onclick="selectService('${s.id}')" class="tap-btn text-left p-3 rounded-xl border-2 transition flex items-start gap-2.5 ${
+            active
+              ? 'border-royal-700 bg-royal-50 shadow-sm'
+              : 'border-slate-200 bg-[#F4F7FB]/60 hover:border-royal-300'
+          }">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+              active ? 'bg-royal-700 text-gold-400' : 'bg-white text-royal-600 border border-slate-200'
+            }">${s.icon}</div>
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold leading-tight ${active ? 'text-royal-800' : 'text-slate-800'}">${s.id}</p>
+              <p class="text-[10px] text-slate-500 mt-0.5 leading-snug">${s.desc}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectService(id) {
+      state.serviceType = id;
+      renderServiceCards();
+      // Gợi ý nhanh điểm đến nếu chọn Đưa đón Sân bay mà chưa nhập
+      if (id === 'Đưa đón Sân bay' && !document.getElementById('inp-dropoff').value.trim()) {
+        document.getElementById('inp-dropoff').value = 'Sân bay Nội Bài';
+      }
+    }
+
+    function renderVehicleCards() {
+      const box = document.getElementById('vehicle-cards');
+      box.innerHTML = VEHICLES.map(v => {
+        const active = state.vehicleType === v.id;
+        return `
+          <button type="button" onclick="selectVehicle('${v.id}')" class="tap-btn w-full text-left p-3 rounded-xl border-2 transition flex items-center gap-3 ${
+            active
+              ? 'border-royal-700 bg-royal-50 shadow-sm ring-1 ring-royal-700/20'
+              : 'border-slate-200 bg-white hover:border-royal-300'
+          }">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${
+              active ? 'bg-royal-700 text-gold-400' : 'bg-[#F4F7FB] text-royal-600'
+            }">${v.svg}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-extrabold ${active ? 'text-royal-800' : 'text-slate-800'}">${v.id}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                  active ? 'bg-gold-500 text-royal-900' : 'bg-slate-100 text-slate-500'
+                }">${v.badge}</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">${v.subtitle}</p>
+            </div>
+            <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+              active ? 'border-royal-700 bg-royal-700 text-white' : 'border-slate-300'
+            }">
+              ${active ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>' : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectVehicle(id) {
+      state.vehicleType = id;
+      const found = VEHICLES.find(v => v.id === id);
+      if (found) {
+        document.getElementById('inp-passengers').value = found.defaultPax * state.vehicleCount;
+      }
+      renderVehicleCards();
+    }
+
+    function changeVehicleCount(delta) {
+      const next = Math.max(1, Math.min(20, state.vehicleCount + delta));
+      state.vehicleCount = next;
+      document.getElementById('vehicle-count-val').textContent = next;
+      const found = VEHICLES.find(v => v.id === state.vehicleType);
+      if (found) {
+        document.getElementById('inp-passengers').value = found.defaultPax * next;
+      }
+    }
+
+    function selectTripMode(mode) {
+      state.tripMode = mode;
+      const modes = ['1 chiều', '2 chiều (Khứ hồi)', 'Đi nhiều ngày'];
+      modes.forEach((m, i) => {
+        const btn = document.getElementById(`mode-btn-${i}`);
+        if (m === mode) {
+          btn.className = 'tap-btn py-2 px-1 rounded-lg text-xs font-extrabold bg-royal-700 text-white shadow-sm transition';
+        } else {
+          btn.className = 'tap-btn py-2 px-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-royal-700 transition';
+        }
+      });
+
+      const returnWrap = document.getElementById('return-date-wrap');
+      const returnInp = document.getElementById('inp-return-date');
+      const paxWrap = document.getElementById('passengers-wrap');
+
+      if (mode === '1 chiều') {
+        returnWrap.classList.add('hidden');
+        returnInp.required = false;
+        paxWrap.classList.add('col-span-2');
+      } else {
+        returnWrap.classList.remove('hidden');
+        returnInp.required = true;
+        paxWrap.classList.remove('col-span-2');
+        syncReturnDateMin();
+      }
+    }
+
+    function syncReturnDateMin() {
+      const dep = document.getElementById('inp-depart-date').value;
+      const ret = document.getElementById('inp-return-date');
+      if (dep) {
+        ret.min = dep;
+        if (!ret.value || ret.value < dep) {
+          ret.value = state.tripMode === 'Đi nhiều ngày' ? addDays(dep, 1) : dep;
+        }
+      }
+    }
+
+    function addDays(isoDate, days) {
+      const d = new Date(isoDate + 'T00:00:00');
+      d.setDate(d.getDate() + days);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function fillLocation(inputId, text) {
+      const inp = document.getElementById(inputId);
+      inp.value = text;
+      inp.focus();
+    }
+
+    // Xử lý gửi yêu cầu hợp đồng
+    async function handleContractSubmit(e) {
+      e.preventDefault();
+
+      const pickup = document.getElementById('inp-pickup').value.trim();
+      const dropoff = document.getElementById('inp-dropoff').value.trim();
+      const departDate = document.getElementById('inp-depart-date').value;
+      const departTime = document.getElementById('inp-depart-time').value;
+      const returnDate = state.tripMode === '1 chiều' ? '' : document.getElementById('inp-return-date').value;
+      const passengers = Number(document.getElementById('inp-passengers').value) || 1;
+      const customerName = document.getElementById('inp-customer-name').value.trim();
+      const customerPhone = document.getElementById('inp-customer-phone').value.trim().replace(/\D/g, '');
+      const notes = document.getElementById('inp-notes').value.trim();
+
+      if (!/^0[35789][0-9]{8}$/.test(customerPhone)) {
+        showToast('Số điện thoại không hợp lệ (cần đủ 10 số, bắt đầu bằng 03, 05, 07, 08, 09).', 'error');
+        document.getElementById('inp-customer-phone').focus();
+        return;
+      }
+
+      if (state.tripMode !== '1 chiều' && returnDate && returnDate < departDate) {
+        showToast('Ngày về không thể trước ngày đi!', 'error');
+        return;
+      }
+
+      const payload = {
+        id: generateContractId(),
+        createdAt: new Date().toISOString(),
+        serviceType: state.serviceType,
+        vehicleType: state.vehicleType,
+        vehicleCount: state.vehicleCount,
+        tripMode: state.tripMode,
+        pickup,
+        dropoff,
+        departDate,
+        departTime,
+        returnDate,
+        passengers,
+        customerName,
+        customerPhone,
+        notes,
+        status: 'Chờ báo giá',
+        quotedPrice: '',
+        driverInfo: ''
+      };
+
+      const btn = document.getElementById('btn-submit-contract');
+      const oldHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin"></span><span>Đang gửi yêu cầu...</span>`;
+
+      try {
+        if (getApiUrl()) {
+          const res = await apiPost({ action: 'create', payload });
+          if (!res || !res.ok) {
+            throw new Error((res && res.message) || 'Máy chủ không xác nhận được yêu cầu.');
+          }
+        } else {
+          const all = getDemoOrders();
+          all.unshift(payload);
+          saveDemoOrders(all);
+        }
+
+        saveMyOrder(payload);
+        document.getElementById('inp-notes').value = '';
+        openContractModal(payload);
+        showToast('Đã gửi yêu cầu đặt xe thành công!', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Lỗi kết nối Google Sheets! Vui lòng thử lại hoặc gọi trực tiếp Hotline.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = oldHtml;
+      }
+    }
+
+    // =========================================================================
+    // MODAL PHIẾU YÊU CẦU HỢP ĐỒNG & GỬI ZALO
+    // =========================================================================
+    function openContractModal(order) {
+      state.activeContract = order;
+      document.getElementById('mc-id').textContent = order.id;
+      document.getElementById('mc-service').textContent = order.serviceType;
+      document.getElementById('mc-vehicle').textContent = `${order.vehicleCount} × ${order.vehicleType}`;
+      document.getElementById('mc-mode').textContent = order.tripMode;
+      document.getElementById('mc-pickup').textContent = order.pickup;
+      document.getElementById('mc-dropoff').textContent = order.dropoff;
+      document.getElementById('mc-depart').textContent = `${order.departTime} • Ngày ${formatDateVN(order.departDate)}`;
+
+      const retRow = document.getElementById('mc-return-row');
+      if (order.returnDate) {
+        document.getElementById('mc-return').textContent = formatDateVN(order.returnDate);
+        retRow.classList.remove('hidden');
+      } else {
+        retRow.classList.add('hidden');
+      }
+
+      document.getElementById('mc-pax').textContent = `${order.passengers} khách`;
+      document.getElementById('mc-customer').textContent = `${order.customerName} (${formatPhoneSpaces(order.customerPhone)})`;
+
+      const noteRow = document.getElementById('mc-notes-row');
+      if (order.notes) {
+        document.getElementById('mc-notes').textContent = order.notes;
+        noteRow.classList.remove('hidden');
+      } else {
+        noteRow.classList.add('hidden');
+      }
+
+      document.getElementById('mc-zalo-1').textContent = formatPhoneSpaces(CONFIG.HOTLINE_1);
+      document.getElementById('mc-zalo-2').textContent = formatPhoneSpaces(CONFIG.HOTLINE_2);
+      document.getElementById('mc-call-btn').href = `tel:${CONFIG.HOTLINE_1}`;
+
+      const modal = document.getElementById('modal-contract');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function formatCustomerZaloMessage(o) {
+      let msg = `🚐 YÊU CẦU ĐẶT XE HỢP ĐỒNG - ${CONFIG.BRAND_NAME}\n`;
+      msg += `🔖 Mã đơn: ${o.id}\n`;
+      msg += `🏷️ Dịch vụ: ${o.serviceType}\n`;
+      msg += `🚌 Dòng xe: ${o.vehicleCount} × ${o.vehicleType} (${o.passengers} khách)\n`;
+      msg += `🔁 Hình thức: ${o.tripMode}\n`;
+      msg += `📍 Điểm đón: ${o.pickup}\n`;
+      msg += `🏁 Điểm đến: ${o.dropoff}\n`;
+      msg += `⏰ Khởi hành: ${o.departTime} ngày ${formatDateVN(o.departDate)}\n`;
+      if (o.returnDate) msg += `📅 Ngày về: ${formatDateVN(o.returnDate)}\n`;
+      msg += `👤 Khách hàng: ${o.customerName} - ${formatPhoneSpaces(o.customerPhone)}`;
+      if (o.notes) msg += `\n📝 Ghi chú: ${o.notes}`;
+      msg += `\n👉 Nhờ nhà xe báo giá giúp em ạ!`;
+      return msg;
+    }
+
+    function copyActiveContract() {
+      if (!state.activeContract) return;
+      copyToClipboard(formatCustomerZaloMessage(state.activeContract), 'Đã sao chép phiếu hợp đồng!');
+    }
+
+    function sendActiveContractZalo(hotlineIndex) {
+      if (!state.activeContract) return;
+      const phone = hotlineIndex === 2 ? CONFIG.HOTLINE_2 : CONFIG.HOTLINE_1;
+      copyToClipboard(
+        formatCustomerZaloMessage(state.activeContract),
+        'Đã sao chép chi tiết hợp đồng! Hãy dán (Paste) vào khung chat Zalo vừa mở.'
+      );
+      setTimeout(() => {
+        window.open(`https://zalo.me/${phone}`, '_blank');
+      }, 550);
+    }
+
+    // =========================================================================
+    // TAB 2: TRA CỨU ĐƠN
+    // =========================================================================
+    function getStatusBadge(status) {
+      const styles = {
+        'Chờ báo giá': 'bg-amber-100 text-amber-800 border-amber-300',
+        'Đã chốt xe': 'bg-sky-100 text-royal-800 border-sky-300',
+        'Hoàn thành': 'bg-emerald-100 text-emerald-800 border-emerald-300',
+        'Đã hủy': 'bg-slate-200 text-slate-600 border-slate-300'
+      };
+      return `<span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border ${styles[status] || styles['Chờ báo giá']}">${escapeHtml(status || 'Chờ báo giá')}</span>`;
+    }
+
+    async function handleLookup() {
+      const q = document.getElementById('lookup-input').value.trim();
+      const box = document.getElementById('lookup-results');
+      box.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-500 border border-slate-200">Đang tìm kiếm thông tin đơn...</div>`;
+
+      try {
+        let list = [];
+        if (q && getApiUrl()) {
+          const res = await apiGet({ action: 'lookup', query: q });
+          if (res && res.ok) list = res.data || res.bookings || [];
+        } else if (q) {
+          const ql = q.toLowerCase();
+          const digits = q.replace(/\D/g, '');
+          const combined = [...getDemoOrders()];
+          // Ghép thêm đơn cục bộ của khách nếu chưa có
+          getMyOrders().forEach(m => {
+            if (!combined.some(c => c.id === m.id)) combined.unshift(m);
+          });
+          list = combined.filter(o =>
+            String(o.id || '').toLowerCase().includes(ql) ||
+            (digits && String(o.customerPhone || '').replace(/\D/g, '').includes(digits))
+          );
+        } else {
+          // Xem lịch sử trên máy này; nếu có bản cập nhật mới hơn trong DemoOrders thì đồng bộ hiển thị
+          const mine = getMyOrders();
+          const demo = getDemoOrders();
+          list = mine.map(m => demo.find(d => d.id === m.id) || m);
+        }
+
+        if (!list.length) {
+          box.innerHTML = `
+            <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 space-y-1.5">
+              <p class="text-sm font-bold text-slate-700">Chưa tìm thấy yêu cầu nào</p>
+              <p class="text-xs text-slate-400">Hãy nhập đúng Số điện thoại hoặc Mã hợp đồng (HD-...) để tra cứu.</p>
+            </div>
+          `;
+          return;
+        }
+
+        box.innerHTML = list.map(o => {
+          const priceTxt = formatCurrencyVND(o.quotedPrice);
+          const hasQuoteOrDriver = Boolean(priceTxt || (o.driverInfo && String(o.driverInfo).trim()));
+          const safeJson = JSON.stringify(o).replace(/'/g, '&#39;');
+          return `
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 border-b border-dashed border-slate-200 pb-2">
+                <div>
+                  <span class="text-xs font-extrabold text-royal-800">${escapeHtml(o.id)}</span>
+                  <span class="text-[11px] text-slate-400 ml-1.5">• ${escapeHtml(o.serviceType)}</span>
+                </div>
+                ${getStatusBadge(o.status)}
+              </div>
+
+              <div class="text-xs space-y-1 text-slate-700">
+                <p class="font-extrabold text-royal-700">${escapeHtml(o.vehicleCount)} × ${escapeHtml(o.vehicleType)} <span class="font-medium text-slate-500">(${escapeHtml(o.tripMode)} • ${escapeHtml(o.passengers)} khách)</span></p>
+                <p><strong>Đón:</strong> ${escapeHtml(o.pickup)}</p>
+                <p><strong>Đến:</strong> ${escapeHtml(o.dropoff)}</p>
+                <p><strong>Thời gian:</strong> ${escapeHtml(o.departTime)} ngày ${formatDateVN(o.departDate)}${o.returnDate ? ` → Về ${formatDateVN(o.returnDate)}` : ''}</p>
+              </div>
+
+              ${hasQuoteOrDriver ? `
+                <div class="bg-royal-50 border border-royal-200 rounded-xl p-3 space-y-1 text-xs">
+                  ${priceTxt ? `<p class="flex items-center justify-between"><span class="text-royal-700 font-semibold">Giá báo / Giá chốt:</span><strong class="text-hotred-600 text-sm">${escapeHtml(priceTxt)}</strong></p>` : ''}
+                  ${o.driverInfo ? `<p class="flex items-start justify-between gap-2"><span class="text-royal-700 font-semibold shrink-0">Xe & Tài xế:</span><strong class="text-royal-900 text-right">${escapeHtml(o.driverInfo)}</strong></p>` : ''}
+                </div>
+              ` : ''}
+
+              <div class="flex items-center gap-2 pt-1 border-t border-slate-100">
+                <button type="button" onclick='openContractModal(${safeJson})' class="tap-btn flex-1 bg-royal-50 hover:bg-royal-100 text-royal-800 font-bold py-2 rounded-xl text-xs">
+                  Gửi lại Zalo
+                </button>
+                ${o.status === 'Chờ báo giá' ? `
+                  <button type="button" onclick="promptCancelOrder('${escapeHtml(o.id)}', '${escapeHtml(o.customerPhone)}')" class="tap-btn px-3.5 bg-red-50 hover:bg-red-100 text-hotred-600 font-bold py-2 rounded-xl text-xs">
+                    Hủy yêu cầu
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        console.error(err);
+        box.innerHTML = `<div class="bg-red-50 text-hotred-600 border border-red-200 rounded-2xl p-4 text-xs font-bold text-center">Không thể tra cứu dữ liệu từ Google Sheets. Vui lòng thử lại sau.</div>`;
+      }
+    }
+
+    function promptCancelOrder(id, customerPhone) {
+      state.pendingCancel = { id, customerPhone };
+      document.getElementById('cancel-id-text').textContent = id;
+      const m = document.getElementById('modal-cancel');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    async function confirmCancelOrder() {
+      if (!state.pendingCancel) return;
+      const { id, customerPhone } = state.pendingCancel;
+      closeModal('modal-cancel');
+
+      try {
+        if (getApiUrl()) {
+          const res = await apiPost({ action: 'cancel', id, customerPhone });
+          if (!res || !res.ok) throw new Error((res && res.message) || 'Không thể hủy đơn');
+        } else {
+          const all = getDemoOrders().map(o => o.id === id ? { ...o, status: 'Đã hủy' } : o);
+          saveDemoOrders(all);
+        }
+
+        const mine = getMyOrders().map(o => o.id === id ? { ...o, status: 'Đã hủy' } : o);
+        localStorage.setItem(STORAGE_KEYS.MY_ORDERS, JSON.stringify(mine));
+        updateNavBadge();
+        showToast(`Đã hủy yêu cầu hợp đồng ${id}.`, 'info');
+        handleLookup();
+      } catch (err) {
+        console.error(err);
+        showToast('Không thể hủy đơn lúc này. Vui lòng gọi Hotline hỗ trợ.', 'error');
+      } finally {
+        state.pendingCancel = null;
+      }
+    }
+
+    // =========================================================================
+    // TAB 3: NHÀ XE & QR (QUẢN TRỊ BẢO VỆ BẰNG MÃ PIN)
+    // =========================================================================
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('admin-pin-input').value.trim();
+      const remember = document.getElementById('admin-remember').checked;
+      if (!pin) return;
+
+      const btn = document.getElementById('btn-admin-login');
+      btn.disabled = true;
+      btn.textContent = 'Đang xác thực PIN...';
+
+      try {
+        if (getApiUrl()) {
+          const res = await apiGet({ action: 'adminList', pin });
+          if (!res || !res.ok) {
+            showToast('Mã PIN không đúng hoặc API từ chối truy cập!', 'error');
+            return;
+          }
+          state.adminOrders = res.data || res.bookings || [];
+        } else {
+          if (pin !== CONFIG.ADMIN_PIN) {
+            showToast(`Sai mã PIN! (PIN mặc định: ${CONFIG.ADMIN_PIN})`, 'error');
+            return;
+          }
+          state.adminOrders = getDemoOrders();
+        }
+
+        state.adminPin = pin;
+        state.adminUnlocked = true;
+        if (remember) {
+          localStorage.setItem(STORAGE_KEYS.ADMIN_PIN_SAVED, pin);
+        } else {
+          sessionStorage.setItem(STORAGE_KEYS.ADMIN_PIN_SAVED, pin);
+        }
+
+        showAdminUnlockedUI();
+        showToast('Đăng nhập Quản trị thành công!', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Lỗi kết nối API quản trị Google Sheets.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Mở Khóa Quản Trị';
+      }
+    }
+
+    function showAdminUnlockedUI() {
+      document.getElementById('admin-lock').classList.add('hidden');
+      document.getElementById('admin-panel').classList.remove('hidden');
+      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('settings-gas-url').value = getApiUrl();
+      switchAdminSubTab(state.adminSubTab || 'orders');
+      renderAdminOrders();
+    }
+
+    function handleAdminLogout() {
+      state.adminUnlocked = false;
+      state.adminPin = '';
+      localStorage.removeItem(STORAGE_KEYS.ADMIN_PIN_SAVED);
+      sessionStorage.removeItem(STORAGE_KEYS.ADMIN_PIN_SAVED);
+      document.getElementById('admin-panel').classList.add('hidden');
+      document.getElementById('admin-lock').classList.remove('hidden');
+      showToast('Đã đăng xuất khu vực Nhà xe.', 'info');
+    }
+
+    function switchAdminSubTab(sub) {
+      state.adminSubTab = sub;
+      ['orders', 'qr', 'settings'].forEach(s => {
+        document.getElementById(`admin-sub-${s}`).classList.toggle('hidden', s !== sub);
+        const btn = document.getElementById(`subtab-btn-${s}`);
+        if (s === sub) {
+          btn.className = 'py-2 px-1 rounded-xl text-[11px] font-extrabold bg-royal-700 text-gold-400 shadow-sm transition';
+        } else {
+          btn.className = 'py-2 px-1 rounded-xl text-[11px] font-bold text-slate-600 hover:bg-slate-100 transition';
+        }
+      });
+
+      if (sub === 'orders') loadAdminOrders(false);
+      if (sub === 'qr') generateQRPoster();
+    }
+
+    async function loadAdminOrders(showNotify = false) {
+      if (!state.adminUnlocked) return;
+      const icon = document.getElementById('admin-refresh-icon');
+      icon.classList.add('animate-spin');
+
+      try {
+        if (getApiUrl()) {
+          const res = await apiGet({ action: 'adminList', pin: state.adminPin });
+          if (res && res.ok) {
+            state.adminOrders = res.data || res.bookings || [];
+          } else {
+            throw new Error('Không tải được danh sách');
+          }
+        } else {
+          state.adminOrders = getDemoOrders();
+        }
+        renderAdminOrders();
+        if (showNotify) showToast('Đã đồng bộ danh sách hợp đồng mới nhất!', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Không thể làm mới danh sách từ Google Sheets.', 'error');
+      } finally {
+        icon.classList.remove('animate-spin');
+      }
+    }
+
+    function renderAdminOrders() {
+      const all = state.adminOrders || [];
+      document.getElementById('stat-total').textContent = all.length;
+      document.getElementById('stat-pending').textContent = all.filter(o => o.status === 'Chờ báo giá').length;
+      document.getElementById('stat-confirmed').textContent = all.filter(o => o.status === 'Đã chốt xe').length;
+
+      const fStatus = document.getElementById('filter-status').value;
+      const fVehicle = document.getElementById('filter-vehicle').value;
+
+      const filtered = all.filter(o => {
+        if (fStatus !== 'ALL' && o.status !== fStatus) return false;
+        if (fVehicle !== 'ALL' && o.vehicleType !== fVehicle) return false;
+        return true;
+      });
+
+      const listEl = document.getElementById('admin-orders-list');
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-400 border border-slate-200">Không có hợp đồng nào khớp bộ lọc.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(o => {
+        const safeId = escapeHtml(o.id);
+        return `
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 space-y-3 text-xs">
+            <div class="flex items-start justify-between gap-2 border-b border-dashed border-slate-200 pb-2">
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="font-extrabold text-royal-800">${safeId}</span>
+                  <span class="text-[10px] font-bold bg-royal-50 text-royal-700 px-2 py-0.5 rounded-full">${escapeHtml(o.vehicleCount)} × ${escapeHtml(o.vehicleType)}</span>
+                </div>
+                <p class="font-bold text-slate-800 mt-1">${escapeHtml(o.customerName)} • <a href="tel:${escapeHtml(o.customerPhone)}" class="text-hotred-600 hover:underline">${formatPhoneSpaces(o.customerPhone)}</a></p>
+              </div>
+              ${getStatusBadge(o.status)}
+            </div>
+
+            <div class="space-y-1 text-slate-600 bg-[#F4F7FB] rounded-xl p-2.5 border border-slate-100">
+              <p><strong>Dịch vụ:</strong> ${escapeHtml(o.serviceType)} (${escapeHtml(o.tripMode)} • ${escapeHtml(o.passengers)} khách)</p>
+              <p><strong>Lộ trình:</strong> ${escapeHtml(o.pickup)} → ${escapeHtml(o.dropoff)}</p>
+              <p><strong>Thời gian:</strong> ${escapeHtml(o.departTime)} ngày ${formatDateVN(o.departDate)}${o.returnDate ? ` → Về ${formatDateVN(o.returnDate)}` : ''}</p>
+              ${o.notes ? `<p class="text-amber-800"><strong>Ghi chú:</strong> ${escapeHtml(o.notes)}</p>` : ''}
+            </div>
+
+            <!-- Form cập nhật Giá chốt, Tài xế/Biển số, Trạng thái -->
+            <div class="space-y-2 pt-1">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-0.5">Giá chốt (VNĐ)</label>
+                  <input type="text" id="adm-price-${safeId}" value="${escapeHtml(o.quotedPrice || '')}" placeholder="VD: 3200000" class="w-full bg-[#F4F7FB] border border-slate-200 rounded-lg px-2.5 py-2 text-xs font-bold text-hotred-600 focus:outline-none focus:ring-2 focus:ring-royal-600" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-0.5">Trạng thái</label>
+                  <select id="adm-status-${safeId}" class="w-full bg-[#F4F7FB] border border-slate-200 rounded-lg px-2 py-2 text-xs font-bold text-slate-800">
+                    ${['Chờ báo giá', 'Đã chốt xe', 'Hoàn thành', 'Đã hủy'].map(st =>
+                      `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`
+                    ).join('')}
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-0.5">Biển số xe / Tài xế phụ trách</label>
+                <input type="text" id="adm-driver-${safeId}" value="${escapeHtml(o.driverInfo || '')}" placeholder="VD: Anh Hùng - 20B-018.68 (Transit 16 chỗ)" class="w-full bg-[#F4F7FB] border border-slate-200 rounded-lg px-2.5 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-royal-600" />
+              </div>
+
+              <button type="button" onclick="saveAdminOrderUpdate('${safeId}')" class="tap-btn w-full bg-royal-700 hover:bg-royal-800 text-white font-extrabold py-2.5 rounded-xl text-xs shadow-sm">
+                Lưu cập nhật
+              </button>
+
+              <!-- Các nút thao tác nhanh -->
+              <div class="grid grid-cols-3 gap-1.5 pt-0.5">
+                <a href="tel:${escapeHtml(o.customerPhone)}" class="tap-btn bg-hotred-600 hover:bg-hotred-700 text-white font-bold py-2 rounded-xl text-[11px] text-center">
+                  Gọi khách
+                </a>
+                <button type="button" onclick="sendZaloQuoteToCustomer('${safeId}')" class="tap-btn bg-[#0068FF] hover:bg-blue-700 text-white font-bold py-2 rounded-xl text-[11px]">
+                  Zalo báo giá
+                </button>
+                <button type="button" onclick="copyForDriver('${safeId}')" class="tap-btn bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold py-2 rounded-xl text-[11px]">
+                  Giao tài xế
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function saveAdminOrderUpdate(id) {
+      const quotedPrice = document.getElementById(`adm-price-${id}`).value.trim();
+      const status = document.getElementById(`adm-status-${id}`).value;
+      const driverInfo = document.getElementById(`adm-driver-${id}`).value.trim();
+
+      try {
+        if (getApiUrl()) {
+          const res = await apiPost({
+            action: 'update',
+            pin: state.adminPin,
+            id,
+            status,
+            quotedPrice,
+            driverInfo
+          });
+          if (!res || !res.ok) throw new Error((res && res.message) || 'Cập nhật thất bại');
+        } else {
+          const all = getDemoOrders().map(o => o.id === id ? { ...o, status, quotedPrice, driverInfo } : o);
+          saveDemoOrders(all);
+        }
+
+        state.adminOrders = state.adminOrders.map(o => o.id === id ? { ...o, status, quotedPrice, driverInfo } : o);
+        // Đồng bộ lại cả lịch sử máy này nếu trùng đơn
+        const mine = getMyOrders().map(o => o.id === id ? { ...o, status, quotedPrice, driverInfo } : o);
+        localStorage.setItem(STORAGE_KEYS.MY_ORDERS, JSON.stringify(mine));
+
+        renderAdminOrders();
+        showToast(`Đã lưu cập nhật cho hợp đồng ${id}!`, 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Lỗi đồng bộ cập nhật lên Google Sheets.', 'error');
+      }
+    }
+
+    function sendZaloQuoteToCustomer(id) {
+      const o = state.adminOrders.find(x => x.id === id);
+      if (!o) return;
+      const priceInput = document.getElementById(`adm-price-${id}`)?.value.trim() || o.quotedPrice;
+      const driverInput = document.getElementById(`adm-driver-${id}`)?.value.trim() || o.driverInfo;
+      const priceStr = formatCurrencyVND(priceInput) || '(Vui lòng liên hệ để chốt giá ưu đãi)';
+
+      let msg = `Chào anh/chị ${o.customerName}, ${CONFIG.BRAND_NAME} xin gửi BÁO GIÁ HỢP ĐỒNG:\n`;
+      msg += `🔖 Mã đơn: ${o.id}\n`;
+      msg += `🚌 Dòng xe: ${o.vehicleCount} × ${o.vehicleType} (${o.serviceType})\n`;
+      msg += `📍 Lộ trình: ${o.pickup} → ${o.dropoff} (${o.tripMode})\n`;
+      msg += `⏰ Thời gian: ${o.departTime} ngày ${formatDateVN(o.departDate)}${o.returnDate ? ` - Về ${formatDateVN(o.returnDate)}` : ''}\n`;
+      msg += `💰 Giá trọn gói: ${priceStr}\n`;
+      if (driverInput) msg += `🚘 Xe & Tài xế: ${driverInput}\n`;
+      msg += `📞 Hotline: ${formatPhoneSpaces(CONFIG.HOTLINE_1)} - ${formatPhoneSpaces(CONFIG.HOTLINE_2)}\n`;
+      msg += `Anh/chị xác nhận giúp nhà xe để giữ lịch xe nhé. ${CONFIG.SLOGAN}!`;
+
+      copyToClipboard(msg, 'Đã sao chép tin nhắn báo giá! Dán vào Zalo khách vừa mở.');
+      setTimeout(() => {
+        window.open(`https://zalo.me/${o.customerPhone}`, '_blank');
+      }, 550);
+    }
+
+    function copyForDriver(id) {
+      const o = state.adminOrders.find(x => x.id === id);
+      if (!o) return;
+      const priceInput = document.getElementById(`adm-price-${id}`)?.value.trim() || o.quotedPrice;
+      const driverInput = document.getElementById(`adm-driver-${id}`)?.value.trim() || o.driverInfo;
+
+      let msg = `📋 LỆNH CHẠY XE HỢP ĐỒNG [${o.id}]\n`;
+      msg += `🚌 Xe: ${o.vehicleCount} × ${o.vehicleType} (${o.serviceType})\n`;
+      if (driverInput) msg += `👨‍✈️ Phụ trách: ${driverInput}\n`;
+      msg += `⏰ Đón: ${o.departTime} ngày ${formatDateVN(o.departDate)}${o.returnDate ? ` → Về ${formatDateVN(o.returnDate)}` : ''}\n`;
+      msg += `📍 Điểm đón: ${o.pickup}\n`;
+      msg += `🏁 Điểm đến: ${o.dropoff} (${o.tripMode})\n`;
+      msg += `👤 Khách: ${o.customerName} - ${formatPhoneSpaces(o.customerPhone)} (${o.passengers} khách)\n`;
+      if (priceInput) msg += `💰 Thu khách / Hợp đồng: ${formatCurrencyVND(priceInput)}\n`;
+      if (o.notes) msg += `📝 Ghi chú: ${o.notes}`;
+
+      copyToClipboard(msg, 'Đã sao chép lịch chạy giao cho tài xế!');
+    }
+
+    // =========================================================================
+    // ÁP PHÍCH QR & TẢI ẢNH PNG
+    // =========================================================================
+    function generateQRPoster() {
+      const inp = document.getElementById('qr-url-input');
+      let url = inp.value.trim();
+      if (!url) {
+        url = window.location.href.startsWith('http')
+          ? window.location.href
+          : 'https://ten-cua-ban.github.io/xe-dich-vu-du-lich/';
+        inp.value = url;
+      }
+
+      const container = document.getElementById('qr-code-container');
+      container.innerHTML = '';
+      try {
+        new QRCode(container, {
+          text: url,
+          width: 200,
+          height: 200,
+          colorDark: '#083E73',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      } catch (e) {
+        console.error('QR error:', e);
+        container.innerHTML = '<p class="text-xs text-hotred-600 font-bold">Không thể tạo mã QR</p>';
+      }
+    }
+
+    function downloadQRPng() {
+      const container = document.getElementById('qr-code-container');
+      const canvas = container.querySelector('canvas');
+      const img = container.querySelector('img');
+      const dataUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
+
+      if (!dataUrl) {
+        showToast('Chưa có ảnh mã QR để tải xuống.', 'error');
+        return;
+      }
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = 'QR-Xe-Dich-Vu-Du-Lich.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('Đang tải ảnh QR (PNG) xuống máy...', 'success');
+    }
+
+    // =========================================================================
+    // CÀI ĐẶT GOOGLE SHEETS API
+    // =========================================================================
+    function saveTempGasUrl() {
+      const url = document.getElementById('settings-gas-url').value.trim();
+      if (url && !url.startsWith('https://')) {
+        showToast('URL Google Apps Script phải bắt đầu bằng https://', 'error');
+        return;
+      }
+      localStorage.setItem(STORAGE_KEYS.TEMP_GAS_URL, url);
+      updateConnectionUI();
+      showToast(url ? 'Đã lưu link API và chuyển sang chế độ Trực tuyến!' : 'Đã xóa link tạm, chuyển về chế độ Demo cục bộ.', 'success');
+      if (state.adminUnlocked) loadAdminOrders(false);
+    }
+
+    async function testGasConnection() {
+      const url = document.getElementById('settings-gas-url').value.trim();
+      if (!url) {
+        showToast('Vui lòng dán URL Google Apps Script trước khi kiểm tra.', 'error');
+        return;
+      }
+      try {
+        const res = await fetch(`${url}?action=adminList&pin=${encodeURIComponent(state.adminPin || CONFIG.ADMIN_PIN)}`);
+        const data = await res.json();
+        if (data && data.ok) {
+          showToast(`Kết nối Google Sheets thành công! (${(data.data || []).length} hợp đồng)`, 'success');
+        } else {
+          showToast('API có phản hồi nhưng sai mã PIN hoặc sai cấu trúc trả về.', 'error');
+        }
+      } catch (e) {
+        console.error(e);
+        showToast('Kết nối thất bại! Kiểm tra lại URL Web App và quyền truy cập Anyone.', 'error');
+      }
+    }
+
+    // =========================================================================
+    // KHỞI TẠO ỨNG DỤNG
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      // Đổ nhận diện thương hiệu từ CONFIG
+      document.getElementById('hdr-brand').textContent = CONFIG.BRAND_NAME;
+      document.getElementById('hdr-subtitle').textContent = CONFIG.SUBTITLE.replace(/-/g, '•');
+      document.getElementById('hdr-slogan').textContent = CONFIG.SLOGAN;
+      document.getElementById('hdr-call-1').href = `tel:${CONFIG.HOTLINE_1}`;
+      document.getElementById('hdr-call-2').href = `tel:${CONFIG.HOTLINE_2}`;
+      document.getElementById('hdr-phone-1').textContent = formatPhoneSpaces(CONFIG.HOTLINE_1);
+      document.getElementById('hdr-phone-2').textContent = formatPhoneSpaces(CONFIG.HOTLINE_2);
+      document.getElementById('demo-pin-hint').textContent = CONFIG.ADMIN_PIN;
+
+      document.getElementById('poster-brand').textContent = CONFIG.BRAND_NAME;
+      document.getElementById('poster-sub').textContent = CONFIG.SUBTITLE;
+      document.getElementById('poster-hotlines').textContent = `${formatPhoneSpaces(CONFIG.HOTLINE_1)} - ${formatPhoneSpaces(CONFIG.HOTLINE_2)}`;
+      document.getElementById('poster-slogan').textContent = CONFIG.SLOGAN;
+
+      // Mặc định ngày đi = ngày mai, giờ đón = 07:00
+      const tomorrow = getDateStr(1);
+      const depInput = document.getElementById('inp-depart-date');
+      depInput.min = getDateStr(0);
+      depInput.value = tomorrow;
+      document.getElementById('inp-depart-time').value = '07:00';
+      document.getElementById('inp-return-date').min = tomorrow;
+      document.getElementById('inp-return-date').value = tomorrow;
+
+      // Tự nạp dữ liệu mẫu lần đầu ở chế độ Demo nếu chưa có dữ liệu
+      if (!getApiUrl() && getDemoOrders().length === 0) {
+        seedSampleContracts(false);
+      }
+
+      // Khôi phục phiên đăng nhập Admin nếu đã ghi nhớ
+      const savedPin = localStorage.getItem(STORAGE_KEYS.ADMIN_PIN_SAVED) || sessionStorage.getItem(STORAGE_KEYS.ADMIN_PIN_SAVED);
+      if (savedPin) {
+        state.adminPin = savedPin;
+        state.adminUnlocked = true;
+        showAdminUnlockedUI();
+      }
+
+      updateConnectionUI();
+      renderServiceCards();
+      renderVehicleCards();
+      selectTripMode('2 chiều (Khứ hồi)');
+      updateNavBadge();
+    });
+  </script>
+</body>
+</html>
